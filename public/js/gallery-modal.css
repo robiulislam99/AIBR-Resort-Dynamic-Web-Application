@@ -1,0 +1,181 @@
+/* ============================================================
+   Gallery Modal & Dynamic Feature Styles
+   ============================================================ */
+
+.g-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+}
+.g-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.g-modal__close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1002;
+  transition: background 0.2s;
+}
+.g-modal__close:hover { background: rgba(255,255,255,0.3); }
+
+/* Desktop grid */
+.g-modal__desktop {
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 60px 24px 32px;
+  box-sizing: border-box;
+}
+.g-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.g-modal__grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Mobile slider */
+.g-modal__mobile {
+  display: none;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.g-modal__slider-wrap {
+  width: 100%;
+  max-width: 480px;
+  padding: 0 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.g-modal__slide-img {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 10px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.g-modal__nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1002;
+  transition: background 0.2s;
+  line-height: 1;
+}
+.g-modal__nav:hover { background: rgba(255,255,255,0.3); }
+.g-modal__nav--prev { left: 12px; }
+.g-modal__nav--next { right: 12px; }
+.g-modal__counter {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 14px;
+  background: rgba(0,0,0,0.5);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+@media (min-width: 768px) {
+  .g-modal__desktop { display: block; }
+  .g-modal__mobile  { display: none !important; }
+}
+@media (max-width: 767px) {
+  .g-modal__desktop { display: none !important; }
+  .g-modal__mobile  { display: flex; }
+}
+[hidden] { display: none !important; }
+
+/* Nearby controls */
+.other-resorts__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.other-resorts__sort-label { font-size:14px; font-weight:600; color:#444; }
+.other-resorts__select-wrap { position:relative; display:inline-flex; align-items:center; }
+.other-resorts__select-wrap svg { position:absolute; right:10px; pointer-events:none; color:#555; }
+.other-resorts__select {
+  appearance: none;
+  padding: 8px 34px 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  color: #333;
+}
+.other-resorts__select:focus { outline:2px solid #c8a96b; outline-offset:2px; }
+
+/* Loading */
+.resort-cards-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 0;
+  color: #666;
+  font-size: 15px;
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-top-color: #c8a96b;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Favourite active */
+.resort-card__action-btn.is-fav svg { fill:#e53e3e; stroke:#e53e3e; }
+
+/* Card map-hover highlight */
+.resort-card.is-highlighted { outline:2px solid #c8a96b; outline-offset:2px; }
