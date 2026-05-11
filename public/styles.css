@@ -720,6 +720,37 @@ h6 {
   stroke: var(--color-navy);
   opacity: 0.75;
 }
+/* ── About Show More / Less ── */
+.about-section__text .property-section__body:last-of-type {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+}
+
+.about-section__text.is-expanded .property-section__body:last-of-type {
+  max-height: 600px;
+  opacity: 1;
+  margin-bottom: 1em;
+}
+
+.about-section__amenities .about-amenities__list,
+.review-card__body {
+  overflow: hidden;
+  max-height: 6.5em;
+  transition: max-height 0.35s ease;
+}
+
+.about-section__amenities.is-expanded .about-amenities__list,
+.review-card.is-expanded .review-card__body {
+  max-height: 1000px;
+}
+
+.about-section__amenities .btn-text,
+.review-card .btn-text {
+  margin-top: 1rem;
+}
 
 /* Adults-exclusive badge — warm beige, full width */
 .amenities-badge {

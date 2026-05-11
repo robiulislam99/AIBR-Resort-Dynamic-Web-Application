@@ -122,6 +122,26 @@ const GalleryModal = (() => {
       sliderWrap.addEventListener('touchstart', onTouchStart, { passive: true });
       sliderWrap.addEventListener('touchend',   onTouchEnd,   { passive: true });
     }
+
+    initShowMore();
+  }
+
+  function initShowMore() {
+    const buttons = document.querySelectorAll('.btn-text');
+    buttons.forEach((button) => {
+      const aboutText      = button.closest('.about-section__text');
+      const aboutAmenities = button.closest('.about-section__amenities');
+      const reviewCard     = button.closest('.review-card');
+      const target = aboutText || aboutAmenities || reviewCard;
+      if (!target) return;
+
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', () => {
+        const isExpanded = target.classList.toggle('is-expanded');
+        button.textContent = isExpanded ? 'Show less' : 'Show more';
+        button.setAttribute('aria-expanded', String(isExpanded));
+      });
+    });
   }
 
   return { init };

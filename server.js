@@ -23,6 +23,29 @@ function loadItems(filename) {
   }
 }
 
+// GET /get-property
+app.get('/get-property', (req, res) => {
+  const sort  = req.query.sort  || 'most_popular';
+  const limit = parseInt(req.query.limit, 10) || 6;
+
+  const fileMap = {
+    most_popular:  'most_popular.json',
+    highest_price: 'highest_price.json',
+    lowest_price:  'lowest_price.json',
+  };
+
+  const filename = fileMap[sort];
+  if (!filename) {
+    return res.status(400).json({
+      success: false,
+      error: `Invalid sort value "${sort}". Use: most_popular | highest_price | lowest_price`,
+    });
+  }
+
+  const items  = loadItems(filename);
+  const sliced = items.slice(0, limit);
+  return res.json({ success: true, data: sliced, total: items.length });
+});
 
 // GET /images
 app.get('/images', (req, res) => {
