@@ -45,20 +45,23 @@
   overflow-y: auto;
   padding: 60px 24px 32px;
   box-sizing: border-box;
+  will-change: scroll-position;
+  contain: layout style paint;
 }
 .g-modal__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   max-width: 1200px;
   margin: 0 auto;
 }
 .g-modal__grid img {
   width: 100%;
-  height: 200px;
+  height: 400px;
   object-fit: cover;
   border-radius: 8px;
   display: block;
+  contain: content;
 }
 
 /* Mobile slider */
