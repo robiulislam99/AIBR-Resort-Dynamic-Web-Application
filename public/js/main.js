@@ -146,6 +146,99 @@ const GalleryModal = (() => {
 
   return { init };
 })();
+/* ─────────────────────────────────────────────────────────────
+   3. DATEPICKER  — Hotel datepicker + price calculation
+   ───────────────────────────────────────────────────────────── */
+const Datepicker = (() => {
+  const PRICE_PER_NIGHT = 2026;
+
+  function formatUSD(amount) {
+    return 'USD $' + amount.toLocaleString('en-US');
+  }
+
+  function init() {
+    const input = document.getElementById('checkin-date');
+    if (!input || typeof HotelDatepicker === 'undefined') return;
+
+    const today = new Date();
+
+    const hdp = new HotelDatepicker(input, {
+      format: 'YYYY-MM-DD',
+      infoFormat: 'YYYY-MM-DD',
+      separator: ' → ',
+      startOfWeek: 'sunday',
+      minNights: 1,
+      maxNights: 0,
+      selectForward: true,
+      disabledDates: [],
+      noCheckInDates: [],
+      noCheckOutDates: [],
+      enableCheckout: true,
+      animationSpeed: '0.3s',
+      hoveringTooltip: true,
+      autoClose: true,
+      i18n: {
+        selected: 'Your stay:',
+        night: 'Night',
+        nights: 'Nights',
+        button: 'Close',
+        clearButton: 'Clear',
+        submitButton: 'Submit',
+        'check-in': 'Check-In',
+        'check-out': 'Check-Out',
+        previousMonth: '← Previous',
+        nextMonth: 'Next →',
+        closeDatepicker: '×',
+      },
+      // Block past dates
+      beforeShowDay(t) {
+        const d = new Date(t);
+        d.setHours(0, 0, 0, 0);
+        today.setHours(0, 0, 0, 0);
+        return d >= today;
+      },
+      onSelectRange() {
+        if (!hdp.start || !hdp.end) return;
+
+        const startDate = new Date(parseInt(hdp.start, 10));
+        const endDate   = new Date(parseInt(hdp.end, 10));
+        const start     = hdp.getDateString(startDate, 'YYYY-MM-DD');
+        const end       = hdp.getDateString(endDate,   'YYYY-MM-DD');
+
+        document.getElementById('checkin-date').value  = start;
+        document.getElementById('checkout-date').value = end;
+
+        const nights = Math.round(
+          (endDate - startDate) / (1000 * 60 * 60 * 24)
+        );
+
+        if (nights >= 1) {
+          const total = nights * PRICE_PER_NIGHT;
+          document.getElementById('price-per-night').textContent = formatUSD(PRICE_PER_NIGHT);
+          document.getElementById('total-price').textContent     = formatUSD(total);
+          const statusEl = document.getElementById('dates-status');
+          if (statusEl) statusEl.hidden = false;
+        }
+      },
+    });
+
+    // Open datepicker when clicking on checkin or checkout inputs
+    const checkinInput  = document.getElementById('checkin-date');
+    const checkoutInput = document.getElementById('checkout-date');
+    if (checkinInput)  checkinInput.addEventListener('click', () => hdp.open());
+    if (checkoutInput) checkoutInput.addEventListener('click', () => hdp.open());
+
+    // Also open when clicking anywhere on the date field wrapper or label
+    document.querySelectorAll('.booking-card__date-field').forEach((field) => {
+      field.addEventListener('click', () => hdp.open());
+    });
+  }
+
+  return { init };
+})();
+
+
 
 GalleryModal.init();
+Datepicker.init();
 

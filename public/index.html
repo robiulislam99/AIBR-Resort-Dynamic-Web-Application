@@ -6,6 +6,7 @@
     <title>AIBR Resort</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="js/gallery-modal.css" />
+    <link rel="stylesheet" href="datepicker.css" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1014,29 +1015,29 @@
     <h2 class="booking-card__heading">Check Villa Availability</h2>
 
     <!-- Date pickers -->
-    <div class="booking-card__dates">
-      <div class="booking-card__date-field">
-        <label for="checkin-date" class="booking-card__label">Check-in</label>
-        <input type="date" id="checkin-date" class="booking-card__input" value="2024-06-26" />
-      </div>
-      <div class="booking-card__date-field">
-        <label for="checkout-date" class="booking-card__label">Check-out</label>
-        <input type="date" id="checkout-date" class="booking-card__input" value="2024-06-29" />
-      </div>
-    </div>
-
-    <p class="booking-card__available">
+    <!-- Date pickers -->
+<div class="booking-card__dates">
+  <div class="booking-card__date-field">
+    <label for="checkin-date" class="booking-card__label">Check-in</label>
+    <input type="text" id="checkin-date" class="booking-card__input" placeholder="Add date" readonly />
+  </div>
+  <div class="booking-card__date-field">
+    <label for="checkout-date" class="booking-card__label">Check-out</label>
+    <input type="text" id="checkout-date" class="booking-card__input" placeholder="Add date" readonly />
+  </div>
+</div>
+    <p class="booking-card__available" id="dates-status" hidden>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0b6e4f"/><polyline points="7 12 10.5 15.5 17 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Dates selected are available
     </p>
 
     <div class="booking-card__price">
       <span class="booking-card__price-label">Price Per Night</span>
-      <span class="booking-card__price-value">USD $600</span>
+      <span class="booking-card__price-value" id="price-per-night">USD $2026</span>
     </div>
     <div class="booking-card__price booking-card__price--total">
       <span class="booking-card__price-label booking-card__price-label--total">Total Price</span>
-      <span class="booking-card__price-value booking-card__price-value--total">USD $600</span>
+      <span class="booking-card__price-value booking-card__price-value--total" id="total-price">USD $2026</span>
     </div>
 
     <button class="btn btn--primary booking-card__btn">Check Availability</button>
@@ -1445,6 +1446,8 @@
   </div>
 
 </footer>
+<script src="js/fecha.min.js"></script>
+<script src="js/hotel-datepicker.js"></script>
 <script src="js/main.js"></script>
   </body>
 </html>
