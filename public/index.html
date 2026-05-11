@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AIBR Resort</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="gallery-modal.css" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +15,26 @@
     />
   </head>
   <body>
+    <!-- ===================== GALLERY MODAL ===================== -->
+    <div id="gallery-modal" class="g-modal" role="dialog" aria-modal="true" aria-label="Property image gallery" hidden>
+      <!-- Desktop: scrollable grid -->
+      <div class="g-modal__desktop">
+        <button class="g-modal__close" id="modal-close-btn" aria-label="Close gallery">&times;</button>
+        <div class="g-modal__grid" id="modal-image-grid"></div>
+      </div>
+      <!-- Mobile: slider -->
+      <div class="g-modal__mobile">
+        <button class="g-modal__close g-modal__close--mobile" id="modal-close-btn-mobile" aria-label="Close gallery">&times;</button>
+        <button class="g-modal__nav g-modal__nav--prev" id="slider-prev" aria-label="Previous image">&#8249;</button>
+        <div class="g-modal__slider-wrap" id="slider-wrap">
+          <img class="g-modal__slide-img" id="slider-img" src="" alt="Gallery image" />
+        </div>
+        <button class="g-modal__nav g-modal__nav--next" id="slider-next" aria-label="Next image">&#8250;</button>
+        <div class="g-modal__counter" id="slider-counter">1 / 1</div>
+      </div>
+    </div>
+    <div id="gallery-overlay" class="g-overlay" hidden></div>
+
     <!---------------------------Header with Nav------------------------------>
     <header class="site-header">
       <div class="site-header__inner container">
