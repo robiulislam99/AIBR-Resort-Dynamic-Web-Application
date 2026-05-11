@@ -157,38 +157,26 @@ const Datepicker = (() => {
   }
 
   function init() {
-    const input = document.getElementById('checkin-date');
-    if (!input || typeof HotelDatepicker === 'undefined') return;
+    const checkinInput = document.getElementById('checkin-date');
+    const checkoutInput = document.getElementById('checkout-date');
+    if (!checkinInput || !checkoutInput || typeof HotelDatepicker === 'undefined') return;
 
     const today = new Date();
 
-    const hdp = new HotelDatepicker(input, {
+    // Disable checkout initially
+    checkoutInput.disabled = true;
+
+    const checkinHdp = new HotelDatepicker(checkinInput, {
       format: 'YYYY-MM-DD',
-      infoFormat: 'YYYY-MM-DD',
-      separator: ' → ',
       startOfWeek: 'sunday',
-      minNights: 1,
-      maxNights: 0,
-      selectForward: true,
-      disabledDates: [],
-      noCheckInDates: [],
-      noCheckOutDates: [],
-      enableCheckout: true,
+      enableCheckout: false,
       animationSpeed: '0.3s',
-      hoveringTooltip: true,
-      autoClose: true,
+      hoveringTooltip: false,
+      autoClose: false,
       i18n: {
-        selected: 'Your stay:',
-        night: 'Night',
-        nights: 'Nights',
+        selected: 'Check-in date:',
         button: 'Close',
         clearButton: 'Clear',
-        submitButton: 'Submit',
-        'check-in': 'Check-In',
-        'check-out': 'Check-Out',
-        previousMonth: '← Previous',
-        nextMonth: 'Next →',
-        closeDatepicker: '×',
       },
       // Block past dates
       beforeShowDay(t) {
@@ -197,40 +185,197 @@ const Datepicker = (() => {
         today.setHours(0, 0, 0, 0);
         return d >= today;
       },
-      onSelectRange() {
-        if (!hdp.start || !hdp.end) return;
-
-        const startDate = new Date(parseInt(hdp.start, 10));
-        const endDate   = new Date(parseInt(hdp.end, 10));
-        const start     = hdp.getDateString(startDate, 'YYYY-MM-DD');
-        const end       = hdp.getDateString(endDate,   'YYYY-MM-DD');
-
-        document.getElementById('checkin-date').value  = start;
-        document.getElementById('checkout-date').value = end;
-
-        const nights = Math.round(
-          (endDate - startDate) / (1000 * 60 * 60 * 24)
-        );
-
-        if (nights >= 1) {
-          const total = nights * PRICE_PER_NIGHT;
-          document.getElementById('price-per-night').textContent = formatUSD(PRICE_PER_NIGHT);
-          document.getElementById('total-price').textContent     = formatUSD(total);
-          const statusEl = document.getElementById('dates-status');
-          if (statusEl) statusEl.hidden = false;
-        }
+      onSelect(date) {
+        const start = checkinHdp.getDateString(new Date(date), 'YYYY-MM-DD');
+        checkinInput.value = start;
+        // Enable checkout
+        checkoutInput.disabled = false;
+        // Set checkout start date to next day
+        const nextDay = new Date(date + 86400000); // 24 hours in ms
+        checkoutHdp.setStartDate(nextDay);
+        // Close the datepicker
+        checkinHdp.close();
       },
     });
 
-    // Open datepicker when clicking on checkin or checkout inputs
-    const checkinInput  = document.getElementById('checkin-date');
-    const checkoutInput = document.getElementById('checkout-date');
-    if (checkinInput)  checkinInput.addEventListener('click', () => hdp.open());
-    if (checkoutInput) checkoutInput.addEventListener('click', () => hdp.open());
+    const checkoutHdp = new HotelDatepicker(checkoutInput, {
+      format: 'YYYY-MM-DD',
+      startOfWeek: 'sunday',
+      enableCheckout: false,
+      animationSpeed: '0.3s',
+      hoveringTooltip: false,
+      autoClose: false,
+      i18n: {
+        selected: 'Check-out date:',
+        button: 'Close',
+        clearButton: 'Clear',
+      },
+      // Block dates before checkin
+      beforeShowDay(t) {
+        const checkinValue = checkinInput.value;
+        if (!checkinValue) return true; // Allow all if no checkin
+        const checkinDate = new Date(checkinValue);
+        const d = new Date(t);
+        d.setHours(0, 0, 0, 0);
+        checkinDate.setHours(0, 0, 0, 0);
+        return d > checkinDate;
+      },
+      onSelect(date) {
+        const end = checkoutHdp.getDateString(new Date(date), 'YYYY-MM-DD');
+        checkoutInput.value = end;
+        // Calculate price
+        const startDate = new Date(checkinInput.value);
+        const endDate = new Date(date);
+        const nights = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
+        if (nights >= 1) {
+          const total = nights * PRICE_PER_NIGHT;
+          document.getElementById('price-per-night').textContent = formatUSD(PRICE_PER_NIGHT);
+          document.getElementById('total-price').textContent = formatUSD(total);
+          const statusEl = document.getElementById('dates-status');
+          if (statusEl) statusEl.hidden = false;
+        }
+        // Close the datepicker
+        checkoutHdp.close();
+      },
+    });
 
     // Also open when clicking anywhere on the date field wrapper or label
     document.querySelectorAll('.booking-card__date-field').forEach((field) => {
-      field.addEventListener('click', () => hdp.open());
+      const input = field.querySelector('input');
+      if (input === checkinInput) {
+        field.addEventListener('click', () => checkinHdp.open());
+      } else if (input === checkoutInput) {
+        field.addEventListener('click', () => {
+          if (!checkoutInput.disabled) checkoutHdp.open();
+        });
+      }
+    });
+  }
+
+  return { init };
+})();
+
+/* ─────────────────────────────────────────────────────────────
+   4. PROPERTIES  — Fetch and display nearby properties
+   ───────────────────────────────────────────────────────────── */
+const Properties = (() => {
+  function getLimit() {
+    // Desktop: 6, Mobile: 4
+    return window.innerWidth < 768 ? 4 : 6;
+  }
+
+  function formatUSD(amount) {
+    return 'USD $' + amount.toLocaleString('en-US');
+  }
+
+  function renderProperty(item) {
+    const prop = item.Property;
+    const geo = item.GeoInfo;
+    const partner = item.Partner;
+
+    const imageUrl = `https://beta.imgservice.rentbyowner.com/640x300/${prop.FeatureImage}`;
+
+    // Top amenities (up to 3)
+    const topAmenities = prop.TopAmenities.slice(0, 3).map(a => a.Name).join(' &bull; ');
+
+    // Platform badge
+    let platformClass = '';
+    let platformText = '';
+    if (partner.PropertyType.toLowerCase().includes('booking')) {
+      platformClass = 'resort-card__platform-booking';
+      platformText = 'Booking.com';
+    } else if (partner.PropertyType.toLowerCase().includes('vrbo')) {
+      platformClass = 'resort-card__platform-vrbo';
+      platformText = 'Vrbo';
+    } else {
+      platformClass = 'resort-card__platform-expedia';
+      platformText = 'Expedia';
+    }
+
+    return `
+      <article class="resort-card">
+        <div class="resort-card__img-wrap">
+          <img src="${imageUrl}" alt="${prop.PropertyName}" class="resort-card__img" loading="lazy" />
+          <div class="resort-card__actions">
+            <button class="resort-card__action-btn" aria-label="Share">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </button>
+            <button class="resort-card__action-btn" aria-label="Location">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </button>
+            <button class="resort-card__action-btn" aria-label="Save">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+          <span class="resort-card__price-overlay">From ${formatUSD(prop.CachePrice)}</span>
+        </div>
+        <div class="resort-card__body">
+          <div class="resort-card__meta-row">
+            <span class="resort-card__rating">&#9733; ${prop.ReviewScore || 5.0} <span>(${prop.Counts.Reviews || 0} Reviews)</span></span>
+            <span class="resort-card__badge">${prop.PropertyType}</span>
+          </div>
+          <h3 class="resort-card__name">${prop.PropertyName}</h3>
+          <p class="resort-card__amenities">${topAmenities}</p>
+          <p class="resort-card__location">${geo.Display}</p>
+          <div class="resort-card__footer">
+            <span class="${platformClass}">${platformText}</span>
+            <a href="${partner.URL}" class="btn btn--orange" target="_blank">View Availability</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderProperties(properties) {
+    const container = document.getElementById('properties-container');
+    if (!container) return;
+
+    // Group into rows of 3
+    const rows = [];
+    for (let i = 0; i < properties.length; i += 3) {
+      const row = properties.slice(i, i + 3);
+      rows.push(`
+        <div class="resort-cards">
+          ${row.map(renderProperty).join('')}
+        </div>
+      `);
+    }
+
+    container.innerHTML = rows.join('');
+  }
+
+  async function fetchProperties(sort = 'most_popular') {
+    const limit = getLimit();
+    try {
+      const response = await fetch(`/get-property?sort=${sort}&limit=${limit}`);
+      const data = await response.json();
+      if (data.success && data.data) {
+        renderProperties(data.data);
+      } else {
+        console.error('Failed to fetch properties:', data.error);
+      }
+    } catch (error) {
+      console.error('Error fetching properties:', error);
+    }
+  }
+
+  function init() {
+    const dropdown = document.getElementById('property-sort');
+    if (!dropdown) return;
+
+    // Load initial properties
+    fetchProperties();
+
+    // Handle dropdown change
+    dropdown.addEventListener('change', (e) => {
+      fetchProperties(e.target.value);
     });
   }
 
@@ -241,4 +386,5 @@ const Datepicker = (() => {
 
 GalleryModal.init();
 Datepicker.init();
+Properties.init();
 

@@ -1082,168 +1082,23 @@
     <h2 class="other-resorts__title">Other All Inclusive Resorts You May Like Nearby</h2>
     <p class="other-resorts__sub">Condimentum cursus commodo lorema non mi turpis semper dictum</p>
 
+    <!-- Dropdown for sorting -->
+    <div class="other-resorts__controls">
+      <label for="property-sort" class="sr-only">Sort properties by</label>
+      <select id="property-sort" class="other-resorts__dropdown">
+        <option value="most_popular">Most Popular</option>
+        <option value="highest_price">Highest Price</option>
+        <option value="lowest_price">Lowest Price</option>
+      </select>
+    </div>
+
     <div class="other-resorts__layout">
 
       <!-- Left: 2 rows × 3 cards -->
-      <div class="other-resorts__cards-col">
-
-        <!-- Row 1 -->
-        <div class="resort-cards">
-          <article class="resort-card">
-            <div class="resort-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Luxury resort pool in Aruba" class="resort-card__img" />
-              <div class="resort-card__actions">
-                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
-              </div>
-              <span class="resort-card__price-overlay">From $11,857</span>
-            </div>
-            <div class="resort-card__body">
-              <div class="resort-card__meta-row">
-                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
-                <span class="resort-card__badge">Villa</span>
-              </div>
-              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
-              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
-              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
-              <div class="resort-card__footer">
-                <span class="resort-card__platform-vrbo">Vrbo</span>
-                <a href="#" class="btn btn--orange">View Availability</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="resort-card">
-            <div class="resort-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" alt="Beachfront resort with palm trees" class="resort-card__img" />
-              <div class="resort-card__actions">
-                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
-              </div>
-              <span class="resort-card__price-overlay">From $11,857</span>
-            </div>
-            <div class="resort-card__body">
-              <div class="resort-card__meta-row">
-                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
-                <span class="resort-card__badge">Villa</span>
-              </div>
-              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
-              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
-              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
-              <div class="resort-card__footer">
-                <span class="resort-card__platform-booking">Booking.com</span>
-                <a href="#" class="btn btn--orange">View Availability</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="resort-card">
-            <div class="resort-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=400&q=80" alt="Tropical resort with infinity pool" class="resort-card__img" />
-              <div class="resort-card__actions">
-                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
-              </div>
-              <span class="resort-card__price-overlay">From $11,857</span>
-            </div>
-            <div class="resort-card__body">
-              <div class="resort-card__meta-row">
-                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
-                <span class="resort-card__badge">Villa</span>
-              </div>
-              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
-              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
-              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
-              <div class="resort-card__footer">
-                <span class="resort-card__platform-expedia">&#9992; Expedia</span>
-                <a href="#" class="btn btn--orange">View Availability</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Row 2 -->
-        <div class="resort-cards">
-          <article class="resort-card">
-            <div class="resort-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=400&q=80" alt="Resort near the water" class="resort-card__img" />
-              <div class="resort-card__actions">
-                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
-              </div>
-              <span class="resort-card__price-overlay">From $11,857</span>
-            </div>
-            <div class="resort-card__body">
-              <div class="resort-card__meta-row">
-                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
-                <span class="resort-card__badge">Villa</span>
-              </div>
-              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
-              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
-              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
-              <div class="resort-card__footer">
-                <span class="resort-card__platform-vrbo">Vrbo</span>
-                <a href="#" class="btn btn--orange">View Availability</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="resort-card">
-            <div class="resort-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400&q=80" alt="All-inclusive resort overview" class="resort-card__img" />
-              <div class="resort-card__actions">
-                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
-              </div>
-              <span class="resort-card__price-overlay">From $11,857</span>
-            </div>
-            <div class="resort-card__body">
-              <div class="resort-card__meta-row">
-                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
-                <span class="resort-card__badge">Villa</span>
-              </div>
-              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
-              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
-              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
-              <div class="resort-card__footer">
-                <span class="resort-card__platform-booking">Booking.com</span>
-                <a href="#" class="btn btn--orange">View Availability</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="resort-card">
-            <div class="resort-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1563911302283-d2bc129e7570?w=400&q=80" alt="Oceanfront luxury resort" class="resort-card__img" />
-              <div class="resort-card__actions">
-                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
-              </div>
-              <span class="resort-card__price-overlay">From $11,857</span>
-            </div>
-            <div class="resort-card__body">
-              <div class="resort-card__meta-row">
-                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
-                <span class="resort-card__badge">Villa</span>
-              </div>
-              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
-              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
-              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
-              <div class="resort-card__footer">
-                <span class="resort-card__platform-expedia">&#9992; Expedia</span>
-                <a href="#" class="btn btn--orange">View Availability</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
+      <div class="other-resorts__cards-col" id="properties-container">
+        <!-- Cards will be loaded dynamically -->
       </div>
+      <!-- /cards col -->
       <!-- /cards col -->
 
       <!-- Right: sticky map -->
