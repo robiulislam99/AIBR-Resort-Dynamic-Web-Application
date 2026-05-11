@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIBR Resort</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!---------------------------Header with Nav------------------------------>
+    <header class="site-header">
+      <div class="site-header__inner container">
+        <!-- LEFT: menu icon + primary nav -->
+        <div class="site-header__left">
+          <!-- Three-dot menu icon -->
+          <button class="site-header__dots-menu" aria-label="Menu">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle
+                cx="5"
+                cy="12"
+                r="1.5"
+                fill="currentColor"
+                stroke="none"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="1.5"
+                fill="currentColor"
+                stroke="none"
+              />
+              <circle
+                cx="19"
+                cy="12"
+                r="1.5"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+          </button>
+
+          <!-- Primary nav -->
+          <nav class="site-nav" aria-label="Primary navigation">
+            <ul class="site-nav__list">
+              <li>
+                <a href="#" class="site-nav__link">
+                  Destinations
+                  <svg
+                    class="site-nav__chevron"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="site-nav__link">Groups &amp; Weddings</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- CENTER: Logo -->
+        <a
+          href="#"
+          class="site-header__logo"
+          aria-label="All-inclusive beach resorts home"
+        >
+          <!-- Icon + AIBR letters as image -->
+          <img
+            src="assets/logo.png"
+            alt="AIBR logo"
+            class="site-header__logo-img"
+          />
+          <!-- Thin vertical separator line -->
+          <span class="site-header__logo-sep" aria-hidden="true"></span>
+          <!-- Stacked tagline: ALL-INCLUSIVE / BEACH RESORTS -->
+          <span
+            class="site-header__logo-tagline"
+            aria-label="All-Inclusive Beach Resorts"
+          >
+            <span>ALL-INCLUSIVE</span>
+            <span>BEACH RESORTS</span>
+          </span>
+        </a>
+
+        <!-- RIGHT: phone + search -->
+        <div class="site-header__right">
+          <a href="tel:+18889999999" class="site-header__phone">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"
+              />
+            </svg>
+            +1 (888) 999-9999
+          </a>
+
+          <!-- Vertical divider -->
+          <span class="site-header__divider" aria-hidden="true"></span>
+
+          <button class="site-header__search" aria-label="Search">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+
+          <!-- Hamburger (mobile only) -->
+          <button
+            class="site-header__menu-toggle"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!---------------------BREADCRUMB NAV---------------->
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="#">Dominican Republic</a></li>
+        <li class="breadcrumb__item"><a href="#">La Altagracia Province</a></li>
+        <li class="breadcrumb__item"><a href="#">Bayahibe</a></li>
+        <li class="breadcrumb__item"><a href="#">Bayahibe Hotels</a></li>
+        <li
+          class="breadcrumb__item breadcrumb__item--active"
+          aria-current="page"
+        >
+          Sanctuary Cap Cana
+        </li>
+      </ol>
+    </nav>
+
+    <!-- ===================== MAIN ===================== -->
+    <main id="main-content">
+      <!-- ---- PROPERTY HERO ---- -->
+      <section class="property-hero container" aria-label="Property overview">
+        <!-- Left: Gallery + Details -->
+        <div class="property-hero__left">
+          <!-- Title bar -->
+          <div class="property-hero__title-bar">
+            <h1 class="property-hero__title">
+              Sanctuary Cap Cana – A Luxury Collection Adult All-Inclusive
+              Resort
+            </h1>
+            <div class="property-hero__meta">
+              <!-- Three gold stars -->
+              <span class="property-hero__stars" aria-label="3 star rating">
+                <span aria-hidden="true">★★★</span>
+              </span>
+
+              <span class="property-hero__meta-divider" aria-hidden="true"
+                >|</span
+              >
+
+              <!-- Rating with icon -->
+              <span class="property-hero__rating">
+                <svg
+                  class="property-hero__meta-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <strong>9.0</strong>
+                <span class="property-hero__reviews">(3 Reviews)</span>
+              </span>
+
+              <span class="property-hero__meta-divider" aria-hidden="true"
+                >|</span
+              >
+
+              <!-- Bedrooms -->
+              <span class="property-hero__spec">
+                <svg
+                  class="property-hero__meta-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                8 Bedrooms
+              </span>
+
+              <span class="property-hero__meta-divider" aria-hidden="true"
+                >|</span
+              >
+
+              <!-- Bathrooms -->
+              <span class="property-hero__spec">
+                <svg
+                  class="property-hero__meta-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4z" />
+                  <path d="M6 12V6a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1" />
+                  <line x1="4" y1="12" x2="4" y2="15" />
+                </svg>
+                8 Bathrooms
+              </span>
+
+              <span class="property-hero__meta-divider" aria-hidden="true"
+                >|</span
+              >
+
+              <!-- Guests -->
+              <span class="property-hero__spec">
+                <svg
+                  class="property-hero__meta-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                14 Guests
+              </span>
+            </div>
+          </div>
+
+          <!-- Gallery grid -->
+          <div class="gallery" role="group" aria-label="Property images">
+            <!-- Main large image -->
+            <div class="gallery__main">
+              <img
+                src="assets/gallery1.jpeg"
+                alt="Aerial view of Sanctuary Cap Cana resort with turquoise pool and palm trees"
+                class="gallery__img gallery__img--main"
+              />
+              <!-- "View all images" pill overlaid bottom-left of main image -->
+              <button
+                class="gallery__view-all"
+                aria-label="View all 180 images"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+                View all images (180)
+              </button>
+            </div>
+
+            <!-- Right: 2×2 thumbnail grid -->
+            <div class="gallery__thumbs">
+              <img
+                src="assets/home1.jpeg"
+                alt="Luxury infinity pool overlooking the ocean"
+                class="gallery__img"
+              />
+              <img
+                src="assets/home2.png"
+                alt="Elegant suite interior with ocean view"
+                class="gallery__img"
+              />
+              <img
+                src="assets/home4.jpg"
+                alt="Resort pool area with sun loungers"
+                class="gallery__img"
+              />
+              <img
+                src="assets/home3.jpg"
+                alt="Beachfront dining terrace"
+                class="gallery__img"
+              />
+            </div>
+          </div>
+
+          <!-- Section Nav Tabs -->
+          <nav class="section-tabs" aria-label="Property sections">
+            <ul class="section-tabs__list">
+              <li>
+                <a
+                  href="#about"
+                  class="section-tabs__link section-tabs__link--active"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="#highlights" class="section-tabs__link"
+                  >Resort Highlights</a
+                >
+              </li>
+              <li>
+                <a href="#inclusive" class="section-tabs__link"
+                  >All Inclusive</a
+                >
+              </li>
+              <li>
+                <a href="#amenities" class="section-tabs__link">Amenities</a>
+              </li>
+              <li>
+                <a href="#activities" class="section-tabs__link">Activities</a>
+              </li>
+              <li><a href="#reviews" class="section-tabs__link">Reviews</a></li>
+              <li>
+                <a href="#policies" class="section-tabs__link">Policies</a>
+              </li>
+              <li><a href="#faqs" class="section-tabs__link">FAQs</a></li>
+              <li>
+                <a href="#location" class="section-tabs__link">Location</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- About section -->
+          <section id="about" class="about-section">
+  <h2 class="about-section__title">About</h2>
+  <hr class="about-section__divider" />
+
+  <div class="about-section__body-row">
+
+    <!-- LEFT: description text -->
+    <div class="about-section__text">
+      <p class="property-section__body">
+        Rediscover Sanctuary Cap Cana, the Dominican Republic's most exclusive
+        adults-only all-inclusive resort.
+      </p>
+      <p class="property-section__body">
+        You'll be delighted by the resorts $45 million modernization as you explore
+        spectacular suites, artfully crafted lobbies, updated restaurants and bars,
+        enhanced world-class spa and state-of-the-art fitness center. Sanctuary Cap
+        Cana, A Luxury Collection Adult All-Inclusive Resort is located in Cap Cana, a
+        private gated community retreat inside Punta Cana. Cap Cana is made up of
+        30,000 acres of flawless beaches...
+      </p>
+      <button class="btn-text">Show more</button>
+    </div>
+
+    <!-- RIGHT: Room-Specific Amenities -->
+    <div class="about-section__amenities">
+      <h3 class="about-amenities__title">Room-Specific Amenities</h3>
+      <ul class="about-amenities__list" aria-label="Room amenities">
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 20h20M4 20V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12M10 20v-5h4v5"/></svg>
+          Soaking Tubs
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="12" width="20" height="6" rx="2"/><path d="M6 12V7a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"/></svg>
+          Swim-up pool
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          In-room dining
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Butler Service
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Private BMW transfer
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          In-room bar with premium liquors
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          Coffee lounge
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          In-Room Spa Services
+        </li>
+        <li class="about-amenities__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a6 6 0 0 0 11 0"/><line x1="12" y1="21" x2="12" y2="12"/></svg>
+          Personal Fitness Equipment
+        </li>
+      </ul>
+      <button class="btn-text">Show more</button>
+    </div>
+
+  </div>
+
+  <!-- Adults-exclusive badge — full width at bottom -->
+  <div class="amenities-badge">
+    <span class="amenities-badge__icon" aria-hidden="true">
+      <img src="assets/eighteenLogo.png" alt="18 plus" class="amenities-badge__18img" />
+    </span>
+    <div>
+      <strong>An Adults-exclusive property</strong>
+      <p>Sanctuary Cap Cana: An exclusive, all-inclusive haven designed for adults seeking unparalleled luxury and tranquility.</p>
+    </div>
+  </div>
+
+</section>
+
+        
+<!----------- Resort Highlights --------------->
+<section id="highlights" class="highlights-section">
+  <h2 class="property-section__title">Resort Highlights</h2>
+  <p class="property-section__subtitle-label">
+    Condimentum cursus commodo lorema non mi turpis semper dictum
+  </p>
+
+  <!-- TOP: wide featured card (image left, text right) -->
+  <div class="highlight-featured">
+    <img
+      src="assets/spa.jpeg"
+      alt="Luxury resort lobby lounge"
+      class="highlight-featured__img"
+    />
+    <div class="highlight-featured__body">
+      <h3 class="highlight-featured__title">
+        Augue euismod diam facilisis sit at et faucibus scelerisque.
+      </h3>
+      <p class="highlight-featured__text">
+        Et felis donec pretium molestie vestibulum. Venenatis sagittis porttitor
+        fringilla id non quis. Nunc dui facilisi viverra integer vulputate tempus.
+        Morbi a urna id nulla dignissim. A vestibulum egestas dignissim ut platea
+        maecenas senectus morbi volutpat.
+      </p>
+      <p class="highlight-featured__text">
+        Velit ac ac elit egestas nullam tristique bibendum. Pharetra laoreet magna
+        pretium elit nibh ipsum lectus pellentesque. Aliquam risus pharetra in vitae
+        tellus urna. A tortor netus lectus.
+      </p>
+    </div>
+  </div>
+
+  <!-- BOTTOM: carousel row of 3 cards -->
+  <div class="highlight-carousel">
+    <!-- Prev arrow -->
+    <button class="highlight-carousel__arrow highlight-carousel__arrow--prev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="highlight-cards">
+      <div class="highlight-card">
+        <img
+          src="assets/restaurant.jpg"
+          alt="Resort pool area"
+          class="highlight-card__img"
+        />
+        <div class="highlight-card__body">
+          <h3 class="highlight-card__title">
+            Gacam egestas tortor cursus ultrices nulla lorem diam
+          </h3>
+          <p class="highlight-card__text">
+            A a ipsum fusce praesent fusce gravida eu nulla. Venenatis viverra
+            condimentum cursus commodo lorem. Augue euismod diam facilisis sit at
+            et faucibus scelerisque.
+          </p>
+        </div>
+      </div>
+
+      <div class="highlight-card">
+        <img
+          src="assets/home5.jpeg"
+          alt="Luxury bar experience"
+          class="highlight-card__img"
+        />
+        <div class="highlight-card__body">
+          <h3 class="highlight-card__title">
+            Gacam egestas tortor cursus ultrices nulla lorem diam
+          </h3>
+          <p class="highlight-card__text">
+            A a ipsum fusce praesent fusce gravida eu nulla. Venenatis viverra
+            condimentum cursus commodo lorem. Augue euismod diam facilisis sit at
+            et faucibus scelerisque.
+          </p>
+        </div>
+      </div>
+
+      <div class="highlight-card">
+        <img
+          src="assets/indoorGames.jpg"
+          alt="Spa treatment room"
+          class="highlight-card__img"
+        />
+        <div class="highlight-card__body">
+          <h3 class="highlight-card__title">
+            Gacam egestas tortor cursus ultrices nulla lorem diam
+          </h3>
+          <p class="highlight-card__text">
+            A a ipsum fusce praesent fusce gravida eu nulla. Venenatis viverra
+            condimentum cursus commodo lorem. Augue euismod diam facilisis sit at
+            et faucibus scelerisque.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next arrow -->
+    <button class="highlight-carousel__arrow highlight-carousel__arrow--next" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- ----------All Inclusive Amenities -------->
+          <!-- All Inclusive Amenities -->
+<section id="inclusive" class="inclusive-section">
+  <h2 class="property-section__title">All-Inclusive Amenities</h2>
+  <p class="property-section__subtitle-label">
+    What's Included In Your Stay At Sanctuary Cap Cana
+  </p>
+  <hr class="about-section__divider" />
+
+  <div class="inclusive-grid">
+    <!-- Eat & Drink -->
+    <div class="inclusive-col">
+      <h3 class="inclusive-col__heading">Eat &amp; Drink</h3>
+      <ul class="inclusive-list">
+        <li>Unlimited fine dining at 12 restaurants</li>
+        <li>Breakfast, lunch, dinner and anytime snacks</li>
+        <li>Unlimited premium liquors</li>
+        <li>6 bars, including swim-up and overwater bar</li>
+        <li>Stocked bar in every hotel room</li>
+        <li>Unlimited Robert Mondavi twin oaks wines</li>
+      </ul>
+    </div>
+
+    <!-- Relax & Play -->
+    <div class="inclusive-col">
+      <h3 class="inclusive-col__heading">Relax &amp; Play</h3>
+      <ul class="inclusive-list">
+        <li>PADI-Certified SCUBA diving and equipment</li>
+        <li>7 pools, 3 whirlpools</li>
+        <li>Waterskiing and wakeboarding</li>
+        <li>Hobie cats, paddleboards, kayaks</li>
+        <li>Snorkeling and equipment</li>
+        <li>Tennis and land sports</li>
+        <li>State of the art fitness center</li>
+      </ul>
+    </div>
+
+    <!-- Other Perks -->
+    <div class="inclusive-col">
+      <h3 class="inclusive-col__heading">Other Perks</h3>
+      <ul class="inclusive-list">
+        <li>All tips, taxes and gratuities</li>
+        <li>Airport arrival lounge</li>
+        <li>Roundtrip airport transfers</li>
+        <li>Shuttles to Sandals Royal Caribbean</li>
+        <li>BMW airport transfers in select suites</li>
+        <li>WIFI in hotel room and all common areas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Specialist CTA Banner -->
+<div class="specialist-banner">
+  <div class="specialist-banner__text">
+    <p class="specialist-banner__headline">
+      Would You Like To Speak With<br />
+      An All-Inclusive Resort Booking Specialist?
+    </p>
+    <p class="specialist-banner__sub">
+      Our dedicated team of booking experts is standing by to answer
+      questions and provide customized assistance through the booking process.
+    </p>
+  </div>
+  <a href="tel:+18889999999" class="specialist-banner__btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+    </svg>
+    +1 (888) 999-9999
+  </a>
+</div>
+
+          <!-- Activities -->
+<section id="activities" class="activities-section">
+  <h2 class="property-section__title">Activities</h2>
+  <p class="property-section__subtitle-label">
+    There's Activities For Everyone At Sanctuary Cap Cana
+  </p>
+
+  <div class="activities-grid">
+    <article class="activity-card">
+      <img src="assets/activitiesSpa.jpeg" alt="Luxury spa treatment room" class="activity-card__img" />
+      <div class="activity-card__body">
+        <h3 class="activity-card__title">Sanctuary Spa</h3>
+        <p class="activity-card__desc">
+          Rhoncus aliquet nec aliquet dolor. Aliquet nullam ullamcorper risus
+          fusce. Faucibus duis ullamcorper leo condimentum ornare purus enim.
+          Ultrices mi pellentesque orci rhoncus egestas pellentesqu
+        </p>
+      </div>
+    </article>
+
+    <article class="activity-card">
+      <img src="assets/activitiesDining.jpeg" alt="Fine dining experience" class="activity-card__img" />
+      <div class="activity-card__body">
+        <h3 class="activity-card__title">Epicurean Moments</h3>
+        <p class="activity-card__desc">
+          Rhoncus aliquet nec aliquet dolor. Aliquet nullam ullamcorper risus
+          fusce. Faucibus duis ullamcorper leo condimentum ornare purus enim.
+          Ultrices mi pellentesque orci rhoncus egestas pellentes
+        </p>
+      </div>
+    </article>
+
+    <article class="activity-card">
+      <img src="assets/activitiesBeach.jpeg" alt="Beach and water activities" class="activity-card__img" />
+      <div class="activity-card__body">
+        <h3 class="activity-card__title">Daily Activities</h3>
+        <p class="activity-card__desc">
+          Rhoncus aliquet nec aliquet dolor. Aliquet nullam ullamcorper risus
+          fusce. Faucibus duis ullamcorper leo condimentum ornare purus enim.
+          Ultrices mi pellentesque orci rhoncus egestas pellentes
+        </p>
+      </div>
+    </article>
+
+    <article class="activity-card">
+      <img src="assets/activitiesNight.jpeg" alt="Nightly entertainment show" class="activity-card__img" />
+      <div class="activity-card__body">
+        <h3 class="activity-card__title">Nightly Entertainment</h3>
+        <p class="activity-card__desc">
+          Rhoncus aliquet nec aliquet dolor. Aliquet nullam ullamcorper risus
+          fusce. Faucibus duis ullamcorper leo condimentum ornare purus enim.
+          Ultrices mi pellentesque orci rhoncus egestas pellentes
+        </p>
+      </div>
+    </article>
+
+    <article class="activity-card">
+      <img src="assets/activitiesBali.jpeg" alt="Bali bed on the beach" class="activity-card__img" />
+      <div class="activity-card__body">
+        <h3 class="activity-card__title">Bali Bed Experience</h3>
+        <p class="activity-card__desc">
+          Rhoncus aliquet nec aliquet dolor. Aliquet nullam ullamcorper risus
+          fusce. Faucibus duis ullamcorper leo condimentum ornare purus enim.
+          Ultrices mi pellentesque orci rhoncus egestas pellentes
+        </p>
+      </div>
+    </article>
+
+    <article class="activity-card">
+      <img src="assets/activitiesHorse.jpeg" alt="Horseback riding at Los Establos" class="activity-card__img" />
+      <div class="activity-card__body">
+        <h3 class="activity-card__title">Los Establos Cap Cana</h3>
+        <p class="activity-card__desc">
+          Rhoncus aliquet nec aliquet dolor. Aliquet nullam ullamcorper risus
+          fusce. Faucibus duis ullamcorper leo condimentum ornare purus enim.
+          Ultrices mi pellentesque orci rhoncus egestas pellentes
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <div class="property-section__actions">
+    <a href="#" class="activities-see-all">See All Activities</a>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="reviews-section">
+  <div class="reviews-section__header">
+    <div>
+      <h2 class="property-section__title">Reviews</h2>
+      <p class="property-section__subtitle-label">
+        Condimentum Cursus Commodo Lorema Non Mi Turpis Semper Dictum
+      </p>
+    </div>
+    <div class="reviews-summary-rating">
+      <span class="reviews-summary-rating__star">&#9733;</span>
+      <strong>4.5</strong>
+      <span>(1,250 Reviews)</span>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <article class="review-card">
+      <div class="review-card__header">
+        <span class="review-card__author">Jennifer H.</span>
+        <span class="review-card__rating">&#9733; 4.5</span>
+        <time class="review-card__date" datetime="2023-07-07">Jul 7, 2023 04:02:08 AM</time>
+      </div>
+      <p class="review-card__body">
+        We use VRBO a fair amount compared to others we know and this place
+        offered the best in support, communication and personalized service
+        we've had so far. We visited for 5 days at the end of a 2plus week
+        Italian vacation and were so happy when we arrived at the house to meet
+        our lovely host, Alessia and her family. The pictures can't do it
+        justice, especially the rooftop area and views...
+      </p>
+      <button class="btn-text">Show more</button>
+    </article>
+
+    <article class="review-card">
+      <div class="review-card__header">
+        <span class="review-card__author">Lynn Symonds</span>
+        <span class="review-card__rating">&#9733; 4.5</span>
+        <time class="review-card__date" datetime="2023-07-07">Jul 7, 2023 04:02:08 AM</time>
+      </div>
+      <p class="review-card__body">
+        This was the most fabulous, magical, peaceful, beautiful home/villa that
+        I have ever stayed in. EVER! Alessia made this vacation perfect! Her
+        guidance and assistance with planning transportation from Rome to Naples
+        and down to her villa, an amazing day on a boat, swimming and traveling
+        up and around Capri, hiring an...
+      </p>
+      <button class="btn-text">Show more</button>
+    </article>
+  </div>
+
+  <div class="property-section__actions">
+    <a href="#" class="activities-see-all">See All Reviews</a>
+  </div>
+</section>
+
+<!-- Policies -->
+<section id="policies" class="policies-section">
+  <h2 class="property-section__title">Policies</h2>
+  <p class="property-section__subtitle-label">
+    Condimentum Cursus Commodo Lorema Non Mi Turpis Semper Dictum
+  </p>
+  <hr class="about-section__divider" />
+
+  <div class="policies-grid">
+
+    <!-- Check-in -->
+    <div class="policy-item">
+      <span class="policy-item__icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+      </span>
+      <div>
+        <h3 class="policy-item__label">Check-in</h3>
+        <p class="policy-item__value">Check-in time starts at 3:00 PM</p>
+      </div>
+    </div>
+
+    <!-- Check-out -->
+    <div class="policy-item">
+      <span class="policy-item__icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </span>
+      <div>
+        <h3 class="policy-item__label">Check-out</h3>
+        <p class="policy-item__value">Check-out before 11:30 AM</p>
+      </div>
+    </div>
+
+    <!-- Age Restrictions -->
+    <div class="policy-item">
+      <span class="policy-item__icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/>
+          <text x="12" y="16" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">AGE</text>
+        </svg>
+      </span>
+      <div>
+        <h3 class="policy-item__label">Age Restrictions</h3>
+        <p class="policy-item__value">Minimum check-in age : 18</p>
+      </div>
+    </div>
+
+    <!-- Child Policy -->
+    <div class="policy-item">
+      <span class="policy-item__icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="5" r="2.5"/>
+          <path d="M12 9c-3 0-5 2-5 4v2h10v-2c0-2-2-4-5-4z"/>
+          <line x1="9" y1="15" x2="9" y2="20"/>
+          <line x1="15" y1="15" x2="15" y2="20"/>
+        </svg>
+      </span>
+      <div>
+        <h3 class="policy-item__label">Child Policy</h3>
+        <p class="policy-item__value">Children are not allowed</p>
+      </div>
+    </div>
+
+    <!-- Pet Policy -->
+    <div class="policy-item">
+      <span class="policy-item__icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="4.5" cy="9" r="2"/>
+          <circle cx="19.5" cy="9" r="2"/>
+          <circle cx="9" cy="4.5" r="2"/>
+          <circle cx="15" cy="4.5" r="2"/>
+          <path d="M12 18c-4 0-6-2-6-4 0-2 2-4 6-4s6 2 6 4c0 2-2 4-6 4z"/>
+        </svg>
+      </span>
+      <div>
+        <h3 class="policy-item__label">Pet Policy</h3>
+        <p class="policy-item__value">Pets are not allowed</p>
+      </div>
+    </div>
+
+    <!-- Smoking Policy -->
+    <div class="policy-item">
+      <span class="policy-item__icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="2" y1="14" x2="20" y2="14"/>
+          <line x1="2" y1="17" x2="20" y2="17"/>
+          <path d="M20 11c0-3-3-3-3-6"/>
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+        </svg>
+      </span>
+      <div>
+        <h3 class="policy-item__label">Smoking Policy</h3>
+        <p class="policy-item__value">Smoking is permitted</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQs -->
+<section id="faqs" class="faqs-section">
+  <h2 class="property-section__title">Frequently Asked Questions</h2>
+  <p class="property-section__subtitle-label">
+    Condimentum Cursus Commodo Lorema Non Mi Turpis Semper Dictum
+  </p>
+
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary class="faq-item__question">
+        Is Sanctuary Cap Cana all-inclusive?
+      </summary>
+      <p class="faq-item__answer">
+        Massa nec a nisl duis vitae ut mattis ac. Fames cras lobortis dolor eu
+        facilisis varius sodales adipiscing. Porta vitae ipsum felis accumsan
+        imperdiet. A lectus lacinia bibendum dui consectetur egestas at.
+        Convallis mi quam sed maecenas malesuada vitae augue amet.
+      </p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-item__question">
+        What activities are available at Sanctuary Cap Cana?
+      </summary>
+      <p class="faq-item__answer">
+        The resort offers PADI-certified SCUBA diving, waterskiing,
+        wakeboarding, paddleboards, kayaks, snorkeling, tennis, 7 pools, spa
+        services, and nightly entertainment.
+      </p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-item__question">
+        What airport is closest to Sanctuary Cap Cana?
+      </summary>
+      <p class="faq-item__answer">
+        Punta Cana International Airport is the closest airport, located just
+        6.6 miles away. La Romana Airport is 33.1 miles away.
+      </p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-item__question">
+        Is Sanctuary Cap Cana adult only or family friendly?
+      </summary>
+      <p class="faq-item__answer">
+        Sanctuary Cap Cana is an adults-only property. Guests must be 18 years
+        or older to check in. Children are not permitted.
+      </p>
+    </details>
+  </div>
+</section>
+
+<!-- Location -->
+<section id="location" class="location-section">
+  <h2 class="property-section__title">Location</h2>
+  <p class="property-section__subtitle-label">
+    Condimentum Cursus Commodo Lorema Non Mi Turpis Semper Dictum
+  </p>
+
+  <div class="location-layout">
+
+    <!-- Embedded Google Map — Cap Cana, Dominican Republic -->
+    <div class="location-map" aria-label="Map showing resort location">
+      <iframe
+        class="location-map__iframe"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60731.51!2d-68.4847!3d18.4636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ea897c5d0b8d4f5%3A0x9c7e3b1e0e3b1e0e!2sCap%20Cana%2C%20Dominican%20Republic!5e0!3m2!1sen!2sus!4v1700000000000"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Sanctuary Cap Cana location map"
+      ></iframe>
+    </div>
+
+    <!-- Right: info panel -->
+    <div class="location-info">
+      <h3 class="location-info__heading">Getting to the resort</h3>
+
+      <hr class="location-info__divider" />
+
+      <p class="location-info__sub">
+        <strong>Distance to nearest airports from<br />Sanctuary Cap Cana</strong>
+      </p>
+
+      <ul class="airport-list">
+        <li class="airport-item">
+          <span class="airport-item__name">Punta Cana Airport</span>
+          <span class="airport-item__dist">
+            <!-- Car/taxi icon matching screenshot -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13" rx="1"/>
+              <path d="M16 8h4l3 5v3h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            6.6 mi
+          </span>
+        </li>
+        <li class="airport-item">
+          <span class="airport-item__name">La Romana Airport</span>
+          <span class="airport-item__dist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13" rx="1"/>
+              <path d="M16 8h4l3 5v3h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            33.1 mi
+          </span>
+        </li>
+      </ul>
+
+      <p class="location-info__note">
+        Massa nec a nisl duis vitae ut mattis acaames lobortis dolor eu
+        facilisis varius sodales adipiscing. Porta vitae ipsum felis accumsan
+        imperdiet a lectus lacinia bibendu onsectea
+      </p>
+    </div>
+
+  </div>
+</section>
+        </div>
+        <!-- /property-hero__left -->
+
+        <!-- Right: Booking card (sticky) -->
+        <aside class="booking-card" aria-label="Check availability">
+  <div class="booking-card__inner">
+
+    <h2 class="booking-card__heading">Check Villa Availability</h2>
+
+    <!-- Date pickers -->
+    <div class="booking-card__dates">
+      <div class="booking-card__date-field">
+        <label for="checkin-date" class="booking-card__label">Check-in</label>
+        <input type="date" id="checkin-date" class="booking-card__input" value="2024-06-26" />
+      </div>
+      <div class="booking-card__date-field">
+        <label for="checkout-date" class="booking-card__label">Check-out</label>
+        <input type="date" id="checkout-date" class="booking-card__input" value="2024-06-29" />
+      </div>
+    </div>
+
+    <p class="booking-card__available">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0b6e4f"/><polyline points="7 12 10.5 15.5 17 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Dates selected are available
+    </p>
+
+    <div class="booking-card__price">
+      <span class="booking-card__price-label">Price Per Night</span>
+      <span class="booking-card__price-value">USD $600</span>
+    </div>
+    <div class="booking-card__price booking-card__price--total">
+      <span class="booking-card__price-label booking-card__price-label--total">Total Price</span>
+      <span class="booking-card__price-value booking-card__price-value--total">USD $600</span>
+    </div>
+
+    <button class="btn btn--primary booking-card__btn">Check Availability</button>
+
+    <p class="booking-card__redirect">
+      You will be redirected to
+      <span class="booking-card__redirect-booking">Booking.com</span>
+    </p>
+
+    <hr class="booking-card__divider" />
+
+    <p class="booking-card__help-text">
+      Non enim amet diam morbi sed nunc utnetus rhoncus.
+      Euismod sit suspendisse at mauris integer at.
+    </p>
+
+    <a href="tel:+18889999999" class="booking-card__phone">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      +1 (888) 999-9999
+    </a>
+
+    <div class="booking-card__nearby">
+      <p>Not the right fit? Check out our other
+        <a href="#" class="booking-card__nearby-link">properties in Bayahibe Hotels</a>
+      </p>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+
+    <div class="booking-card__hot-deal">
+      <span class="booking-card__fire" aria-hidden="true">🔥</span>
+      Hot Deal &nbsp;<span class="booking-card__viewed">It has been viewed 8 times today</span>
+    </div>
+
+  </div>
+</aside>
+      </section>
+      <!-- /property-hero -->
+
+      <!-- ===================== OTHER PROPERTIES ===================== -->
+<section class="other-resorts" aria-label="Other resorts you may like">
+  <div class="container">
+    <h2 class="other-resorts__title">Other All Inclusive Resorts You May Like Nearby</h2>
+    <p class="other-resorts__sub">Condimentum cursus commodo lorema non mi turpis semper dictum</p>
+
+    <div class="other-resorts__layout">
+
+      <!-- Left: 2 rows × 3 cards -->
+      <div class="other-resorts__cards-col">
+
+        <!-- Row 1 -->
+        <div class="resort-cards">
+          <article class="resort-card">
+            <div class="resort-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Luxury resort pool in Aruba" class="resort-card__img" />
+              <div class="resort-card__actions">
+                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              </div>
+              <span class="resort-card__price-overlay">From $11,857</span>
+            </div>
+            <div class="resort-card__body">
+              <div class="resort-card__meta-row">
+                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
+                <span class="resort-card__badge">Villa</span>
+              </div>
+              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
+              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
+              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
+              <div class="resort-card__footer">
+                <span class="resort-card__platform-vrbo">Vrbo</span>
+                <a href="#" class="btn btn--orange">View Availability</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="resort-card">
+            <div class="resort-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" alt="Beachfront resort with palm trees" class="resort-card__img" />
+              <div class="resort-card__actions">
+                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              </div>
+              <span class="resort-card__price-overlay">From $11,857</span>
+            </div>
+            <div class="resort-card__body">
+              <div class="resort-card__meta-row">
+                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
+                <span class="resort-card__badge">Villa</span>
+              </div>
+              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
+              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
+              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
+              <div class="resort-card__footer">
+                <span class="resort-card__platform-booking">Booking.com</span>
+                <a href="#" class="btn btn--orange">View Availability</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="resort-card">
+            <div class="resort-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=400&q=80" alt="Tropical resort with infinity pool" class="resort-card__img" />
+              <div class="resort-card__actions">
+                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              </div>
+              <span class="resort-card__price-overlay">From $11,857</span>
+            </div>
+            <div class="resort-card__body">
+              <div class="resort-card__meta-row">
+                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
+                <span class="resort-card__badge">Villa</span>
+              </div>
+              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
+              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
+              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
+              <div class="resort-card__footer">
+                <span class="resort-card__platform-expedia">&#9992; Expedia</span>
+                <a href="#" class="btn btn--orange">View Availability</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="resort-cards">
+          <article class="resort-card">
+            <div class="resort-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=400&q=80" alt="Resort near the water" class="resort-card__img" />
+              <div class="resort-card__actions">
+                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              </div>
+              <span class="resort-card__price-overlay">From $11,857</span>
+            </div>
+            <div class="resort-card__body">
+              <div class="resort-card__meta-row">
+                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
+                <span class="resort-card__badge">Villa</span>
+              </div>
+              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
+              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
+              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
+              <div class="resort-card__footer">
+                <span class="resort-card__platform-vrbo">Vrbo</span>
+                <a href="#" class="btn btn--orange">View Availability</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="resort-card">
+            <div class="resort-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400&q=80" alt="All-inclusive resort overview" class="resort-card__img" />
+              <div class="resort-card__actions">
+                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              </div>
+              <span class="resort-card__price-overlay">From $11,857</span>
+            </div>
+            <div class="resort-card__body">
+              <div class="resort-card__meta-row">
+                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
+                <span class="resort-card__badge">Villa</span>
+              </div>
+              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
+              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
+              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
+              <div class="resort-card__footer">
+                <span class="resort-card__platform-booking">Booking.com</span>
+                <a href="#" class="btn btn--orange">View Availability</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="resort-card">
+            <div class="resort-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1563911302283-d2bc129e7570?w=400&q=80" alt="Oceanfront luxury resort" class="resort-card__img" />
+              <div class="resort-card__actions">
+                <button class="resort-card__action-btn" aria-label="Share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+                <button class="resort-card__action-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              </div>
+              <span class="resort-card__price-overlay">From $11,857</span>
+            </div>
+            <div class="resort-card__body">
+              <div class="resort-card__meta-row">
+                <span class="resort-card__rating">&#9733; 5.0 <span>(3 Reviews)</span></span>
+                <span class="resort-card__badge">Villa</span>
+              </div>
+              <h3 class="resort-card__name">Hotel Name Goes Here</h3>
+              <p class="resort-card__amenities">Air Conditioner &bull; Bedding/Linens &bull; Balcony/Terrace</p>
+              <p class="resort-card__location">Aruba &gt; Zona Hotelera</p>
+              <div class="resort-card__footer">
+                <span class="resort-card__platform-expedia">&#9992; Expedia</span>
+                <a href="#" class="btn btn--orange">View Availability</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+      <!-- /cards col -->
+
+      <!-- Right: sticky map -->
+      <div class="other-resorts__map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d391865!2d174.763332!3d-40.9006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d38b1fc49e974cb%3A0xa00ef63a213b470!2sNew%20Zealand!5e0!3m2!1sen!2sus!4v1700000000000"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Nearby resorts map"></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+     <!-- ===================== SPECIALIST CTA (full width) ===================== -->
+<<div class="container">
+  <section class="specialist-banner" aria-label="Contact booking specialist">
+    <div class="specialist-banner__text">
+      <p class="specialist-banner__headline">
+        Questions?<br>Contact An All-Inclusive Booking Specialist
+      </p>
+      <p class="specialist-banner__sub">
+        Our dedicated team of booking experts is standing by to answer questions and
+        provide customized assistance through the all-inclusive booking process
+      </p>
+    </div>
+    <a href="tel:+18889999999" class="specialist-banner__btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+      </svg>
+      +1 (888) 999-9999
+    </a>
+  </section>
+</div>
+    <!-- /main -->
+
+   
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+
+  <!-- Newsletter -->
+  <div class="newsletter">
+    <div class="container newsletter__inner">
+      <h2 class="newsletter__title">Subscribe to newsletter</h2>
+      <form class="newsletter__form" action="#" method="post" novalidate>
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input
+          type="email"
+          id="newsletter-email"
+          name="email"
+          class="newsletter__input"
+          placeholder="Please enter your email"
+          required
+        />
+        <button type="submit" class="newsletter__btn">
+          <span class="newsletter__btn-line" aria-hidden="true"></span>
+          Subscribe now
+        </button>
+      </form>
+      <p class="newsletter__legal">
+        By subscribing, you agree to our <a href="#">Privacy Policy</a> and
+        <a href="#">Terms of Use</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer body -->
+  <div class="footer-body">
+    <div class="container">
+
+      <!-- Divider -->
+      <div class="footer-rule"></div>
+
+      <!-- Nav + Brand row -->
+      <div class="footer-nav">
+
+        <!-- Europe -->
+        <div class="footer-nav__col">
+          <h3 class="footer-nav__heading">Europe</h3>
+          <ul class="footer-nav__list">
+            <li><a href="#">Spain</a></li>
+            <li><a href="#">Greece</a></li>
+            <li><a href="#">Turkey</a></li>
+            <li><a href="#">Cyprus</a></li>
+            <li><a href="#">Bulgaria</a></li>
+            <li><a href="#">Portugal</a></li>
+          </ul>
+        </div>
+
+        <!-- Asian -->
+        <div class="footer-nav__col">
+          <h3 class="footer-nav__heading">Asian</h3>
+          <ul class="footer-nav__list">
+            <li><a href="#">Maldives</a></li>
+            <li><a href="#">Indonesia</a></li>
+            <li><a href="#">Thailand</a></li>
+            <li><a href="#">Philippines</a></li>
+            <li><a href="#">Vietnam</a></li>
+          </ul>
+        </div>
+
+        <!-- Caribbean -->
+        <div class="footer-nav__col">
+          <h3 class="footer-nav__heading">Caribbean</h3>
+          <ul class="footer-nav__list footer-nav__list--two-col">
+            <li><a href="#">Anguilla</a></li>
+            <li><a href="#">Jamaica</a></li>
+            <li><a href="#">Bahamas</a></li>
+            <li><a href="#">Turks and Caicos</a></li>
+            <li><a href="#">Cayman Islands</a></li>
+            <li><a href="#">Aruba</a></li>
+            <li><a href="#">St. Lucia</a></li>
+            <li><a href="#">Antigua - Renowned</a></li>
+            <li><a href="#">Barbados</a></li>
+            <li><a href="#">Dominican Republic</a></li>
+          </ul>
+        </div>
+
+        <!-- Brand col -->
+        <div class="footer-nav__brand">
+
+          <!-- Hotline pill + social -->
+          <div class="footer-top-right">
+            <a href="tel:+18889999999" class="footer-hotline-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+              </svg>
+              <span class="footer-hotline-pill__label">
+                <span class="footer-hotline-pill__tag">Agent<br/>Hotline</span>
+                <strong>+1 (888) 999-9999</strong>
+              </span>
+            </a>
+
+            <div class="footer-social">
+              <a href="#" class="footer-social__link" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="#" class="footer-social__link" aria-label="Twitter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              </a>
+              <a href="#" class="footer-social__link" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </div>
+          </div>
+
+          
+<!-- TravelAi brand -->
+<div class="footer-brand">
+  <img src="assets/travelAiLogo.png" alt="TravelAi" class="footer-brand__travelai-img" />
+  <div class="footer-brand__sep" aria-hidden="true"></div>
+  <div class="footer-brand__tagline">
+    <span class="footer-brand__aibr-text">All-inclusive beach resorts</span>
+    <span class="footer-brand__powered-text">Powered by TravelAi</span>
+  </div>
+</div>
+          <!-- Utility links -->
+          <nav aria-label="Footer utility links">
+            <ul class="footer-util-links">
+              <li><a href="#">Privacy policy</a></li>
+              <li><span class="footer-util-links__dot" aria-hidden="true">•</span></li>
+              <li><a href="#">Terms and conditions</a></li>
+              <li><span class="footer-util-links__dot" aria-hidden="true">•</span></li>
+              <li><a href="#">Sitemap</a></li>
+            </ul>
+          </nav>
+
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="footer-rule"></div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <div class="footer-bottom__left">
+          <div class="footer-select-wrap">
+            <select class="footer-select" aria-label="Currency">
+              <option>USD</option>
+              <option>EUR</option>
+              <option>GBP</option>
+            </select>
+            <svg class="footer-select__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="footer-select-wrap">
+            <select class="footer-select" aria-label="Country">
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+            </select>
+            <svg class="footer-select__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <p class="footer-copy">
+          &copy; 2024 All-inclusive beach resorts. All Rights Reserved
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</footer>
+  </body>
+</html>
