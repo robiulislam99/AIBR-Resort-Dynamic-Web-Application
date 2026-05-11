@@ -2100,6 +2100,11 @@ details[open] > .faq-item__question::after {
   background: var(--color-white);
 }
 
+.resort-card__action-btn.is-fav svg {
+  fill: #e53e3e;
+  stroke: #e53e3e;
+}
+
 .resort-card__price-overlay {
   position: absolute;
   bottom: var(--sp-3);

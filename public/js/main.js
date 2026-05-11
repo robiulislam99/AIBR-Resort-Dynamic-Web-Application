@@ -259,6 +259,41 @@ const Datepicker = (() => {
    4. PROPERTIES  — Fetch and display nearby properties
    ───────────────────────────────────────────────────────────── */
 const Properties = (() => {
+  const FAVORITES_KEY = 'favoriteProperties';
+
+  function getFavorites() {
+    try {
+      const favs = localStorage.getItem(FAVORITES_KEY);
+      return favs ? JSON.parse(favs) : [];
+    } catch (e) {
+      console.error('Error getting favorites:', e);
+      return [];
+    }
+  }
+
+  function setFavorites(favs) {
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+    } catch (e) {
+      console.error('Error setting favorites:', e);
+    }
+  }
+
+  function isFavorited(id) {
+    return getFavorites().includes(id);
+  }
+
+  function toggleFavorite(id) {
+    const favs = getFavorites();
+    const index = favs.indexOf(id);
+    if (index > -1) {
+      favs.splice(index, 1);
+    } else {
+      favs.push(id);
+    }
+    setFavorites(favs);
+  }
+
   function getLimit() {
     // Desktop: 6, Mobile: 4
     return window.innerWidth < 768 ? 4 : 6;
@@ -292,6 +327,10 @@ const Properties = (() => {
       platformText = 'Expedia';
     }
 
+    // Check if favorited
+    const isFav = isFavorited(item.ID);
+    const favClass = isFav ? 'is-fav' : '';
+
     return `
       <article class="resort-card">
         <div class="resort-card__img-wrap">
@@ -308,7 +347,7 @@ const Properties = (() => {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
               </svg>
             </button>
-            <button class="resort-card__action-btn" aria-label="Save">
+            <button class="resort-card__action-btn ${favClass}" data-id="${item.ID}" aria-label="Favorite">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
               </svg>
@@ -349,6 +388,16 @@ const Properties = (() => {
     }
 
     container.innerHTML = rows.join('');
+
+    // Add event listeners for favorite buttons
+    container.querySelectorAll('.resort-card__action-btn[data-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = btn.dataset.id;
+        toggleFavorite(id);
+        btn.classList.toggle('is-fav');
+      });
+    });
   }
 
   async function fetchProperties(sort = 'most_popular') {
