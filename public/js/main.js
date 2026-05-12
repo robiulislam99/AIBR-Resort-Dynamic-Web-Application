@@ -181,14 +181,14 @@ const Datepicker = (() => {
   }
 
   function init() {
-    const hiddenInput = document.getElementById("hotel-datepicker");
-    const checkinDisp = document.getElementById("checkin-display");
-    const checkoutDisp = document.getElementById("checkout-display");
-    const checkinField = document.getElementById("checkin-field");
+    const hiddenInput   = document.getElementById("hotel-datepicker");
+    const checkinDisp   = document.getElementById("checkin-display");
+    const checkoutDisp  = document.getElementById("checkout-display");
+    const checkinField  = document.getElementById("checkin-field");
     const checkoutField = document.getElementById("checkout-field");
-    const pricePerEl = document.getElementById("price-per-night");
-    const totalEl = document.getElementById("total-price");
-    const statusEl = document.getElementById("dates-status");
+    const pricePerEl    = document.getElementById("price-per-night");
+    const totalEl       = document.getElementById("total-price");
+    const statusEl      = document.getElementById("dates-status");
 
     if (!hiddenInput || typeof HotelDatepicker === "undefined") {
       console.warn("[Datepicker] HotelDatepicker not loaded.");
@@ -196,23 +196,26 @@ const Datepicker = (() => {
     }
 
     if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
-    if (totalEl) totalEl.textContent = formatUSD(PRICE_PER_NIGHT);
-    if (statusEl) statusEl.hidden = true;
+    if (totalEl)    totalEl.textContent    = formatUSD(PRICE_PER_NIGHT);
+    if (statusEl)   statusEl.hidden        = true;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    // ── Holds temporarily selected dates until user confirms ──
+    let pendingDates = { checkin: "", checkout: "" };
+
     const hdp = new HotelDatepicker(hiddenInput, {
-      format: "YYYY-MM-DD",
-      infoFormat: "YYYY-MM-DD",
-      separator: SEPARATOR,
-      startOfWeek: "sunday",
-      minNights: 1,
-      maxNights: 0,
-      autoClose: true,
+      format:          "YYYY-MM-DD",
+      infoFormat:      "YYYY-MM-DD",
+      separator:       SEPARATOR,
+      startOfWeek:     "sunday",
+      minNights:       1,
+      maxNights:       0,
+      autoClose:       false,   // ← must be false so buttons are clickable
       hoveringTooltip: true,
-      showTopbar: false,
-      singleMonth: true,
+      showTopbar:      false,
+      singleMonth:     true,
 
       beforeShowDay(t) {
         const d = new Date(t);
@@ -221,78 +224,109 @@ const Datepicker = (() => {
       },
 
       onSelectRange() {
-        const raw = hiddenInput.value || "";
+        // Store temporarily — UI does NOT update until user clicks Confirm
+        const raw   = hiddenInput.value || "";
         const parts = raw.split(SEPARATOR);
-        const checkin = parts[0] ? parts[0].trim() : "";
+        const checkin  = parts[0] ? parts[0].trim() : "";
         const checkout = parts[1] ? parts[1].trim() : "";
 
         if (!checkin || !checkout) return;
-
-        if (checkinDisp) {
-          checkinDisp.textContent = formatDisplay(checkin);
-          checkinDisp.classList.add("has-date");
-        }
-        if (checkoutDisp) {
-          checkoutDisp.textContent = formatDisplay(checkout);
-          checkoutDisp.classList.add("has-date");
-        }
-
-        const nights = nightsBetween(checkin, checkout);
-        if (nights >= 1) {
-          if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
-          if (totalEl)
-            totalEl.textContent = formatUSD(nights * PRICE_PER_NIGHT);
-          if (statusEl) statusEl.hidden = false;
-        }
+        pendingDates = { checkin, checkout };
       },
     });
 
     // ── Reposition calendar below date fields ──
     function repositionCalendar() {
-      const cal = document.querySelector(".datepicker");
-      const datesRow = document
-        .getElementById("checkin-field")
-        ?.closest(".booking-card__dates");
+      const cal      = document.querySelector(".datepicker");
+      const datesRow = document.getElementById("checkin-field")
+                         ?.closest(".booking-card__dates");
       if (!cal || !datesRow) return;
 
-      const rowRect = datesRow.getBoundingClientRect();
-      const cardRect = datesRow
-        .closest(".booking-card__inner")
-        .getBoundingClientRect();
+      const rowRect  = datesRow.getBoundingClientRect();
+      const cardRect = datesRow.closest(".booking-card__inner").getBoundingClientRect();
 
       cal.style.position = "absolute";
-      cal.style.top = rowRect.bottom - cardRect.top + 8 + "px";
-      cal.style.left = "0";
-      cal.style.right = "0";
-      cal.style.width = "100%";
-      cal.style.zIndex = "9999";
+      cal.style.top      = rowRect.bottom - cardRect.top + 8 + "px";
+      cal.style.left     = "0";
+      cal.style.right    = "0";
+      cal.style.width    = "100%";
+      cal.style.zIndex   = "9999";
     }
 
-    // ── Inject close button into calendar ──
-    function injectCloseButton() {
+    // ── Inject Confirm + Cancel buttons ──
+    function injectActionButtons() {
       const cal = document.querySelector(".datepicker");
-      if (!cal || cal.querySelector(".datepicker__close-btn")) return;
+      if (!cal || cal.querySelector(".datepicker__actions")) return;
 
-      const btn = document.createElement("button");
-      btn.className = "datepicker__close-btn";
-      btn.textContent = "✕ Close";
-      btn.addEventListener("click", () => hdp.close());
-      cal.appendChild(btn);
+      const actions = document.createElement("div");
+      actions.className = "datepicker__actions";
+
+      // Cancel button — clears everything
+      const cancelBtn = document.createElement("button");
+      cancelBtn.className = "datepicker__btn datepicker__btn--cancel";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.addEventListener("click", () => {
+        pendingDates        = { checkin: "", checkout: "" };
+        hiddenInput.value   = "";
+
+        if (checkinDisp) {
+          checkinDisp.textContent = "Select date";
+          checkinDisp.classList.remove("has-date");
+        }
+        if (checkoutDisp) {
+          checkoutDisp.textContent = "Select date";
+          checkoutDisp.classList.remove("has-date");
+        }
+        if (totalEl)  totalEl.textContent  = formatUSD(PRICE_PER_NIGHT);
+        if (statusEl) statusEl.hidden      = true;
+
+        hdp.close();
+      });
+
+      // Confirm button — applies pending dates to UI
+      const submitBtn = document.createElement("button");
+      submitBtn.className = "datepicker__btn datepicker__btn--submit";
+      submitBtn.textContent = "Confirm Dates";
+      submitBtn.addEventListener("click", () => {
+        if (!pendingDates.checkin || !pendingDates.checkout) return;
+
+        if (checkinDisp) {
+          checkinDisp.textContent = formatDisplay(pendingDates.checkin);
+          checkinDisp.classList.add("has-date");
+        }
+        if (checkoutDisp) {
+          checkoutDisp.textContent = formatDisplay(pendingDates.checkout);
+          checkoutDisp.classList.add("has-date");
+        }
+
+        const nights = nightsBetween(pendingDates.checkin, pendingDates.checkout);
+        if (nights >= 1) {
+          if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
+          if (totalEl)    totalEl.textContent    = formatUSD(nights * PRICE_PER_NIGHT);
+          if (statusEl)   statusEl.hidden        = false;
+        }
+
+        hdp.close();
+      });
+
+      actions.appendChild(cancelBtn);
+      actions.appendChild(submitBtn);
+      cal.appendChild(actions);
     }
 
-    // ── Observe calendar and reposition + inject button ──
+    // ── Observe calendar: reposition + inject buttons ──
     const observer = new MutationObserver(() => {
       const cal = document.querySelector(".datepicker");
       if (cal && cal.style.display !== "none") {
         repositionCalendar();
-        injectCloseButton();
+        injectActionButtons();
       }
     });
 
     observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
+      childList:       true,
+      subtree:         true,
+      attributes:      true,
       attributeFilter: ["style"],
     });
 
@@ -300,18 +334,13 @@ const Datepicker = (() => {
     if (checkinField)
       checkinField.addEventListener("click", () => {
         hdp.open();
-        setTimeout(() => {
-          repositionCalendar();
-          injectCloseButton();
-        }, 10);
+        setTimeout(() => { repositionCalendar(); injectActionButtons(); }, 10);
       });
+
     if (checkoutField)
       checkoutField.addEventListener("click", () => {
         hdp.open();
-        setTimeout(() => {
-          repositionCalendar();
-          injectCloseButton();
-        }, 10);
+        setTimeout(() => { repositionCalendar(); injectActionButtons(); }, 10);
       });
   }
 
