@@ -1076,7 +1076,7 @@ h6 {
   margin-bottom: var(--sp-8);
   overflow: hidden;
   min-height: 200px;
-  background-image: url("assets/banner.jpg");
+  background-image: url("../assets/banner.jpg");
   background-size: cover;
   background-position: center;
   color: var(--color-white);
@@ -2234,13 +2234,12 @@ details[open] > .faq-item__question::after {
 /* Outer footer — fixed-size background image, no-repeat, no attachment */
 .site-footer {
   position: relative;
-  background-image: url("assets/footerbg.jpeg");
+  background-image: url("../assets/footerbg.jpeg");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: scroll; /* keeps image at natural size */
+  background-attachment: scroll;
   color: var(--color-white);
-  /* Fixed height so image shows at full size, content sits on top */
   min-height: 820px;
 }
 
@@ -2650,13 +2649,40 @@ details[open] > .faq-item__question::after {
     border-radius: 100px;
   }
 
+  /* ✅ FIX: Single column, no bleed */
   .footer-nav {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--sp-6);
+    width: 100%;
+    overflow: hidden;
   }
 
+  /* ✅ FIX: Brand col full width */
+  .footer-nav__brand {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  /* Keep Caribbean as 2-col on mobile */
   .footer-nav__list--two-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ✅ FIX: Brand row wraps, no overflow */
+  .footer-brand {
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+
+  .footer-brand__travelai-img {
+    max-width: 120px;
+  }
+
+  /* ✅ FIX: Tagline text wraps instead of overflowing */
+  .footer-brand__aibr-text,
+  .footer-brand__powered-text {
+    white-space: normal;
+    word-break: break-word;
   }
 
   .footer-bottom {
@@ -2668,10 +2694,20 @@ details[open] > .faq-item__question::after {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  /* ✅ FIX: Prevent children bleeding outside footer width */
+  .footer-body .container {
+    overflow: hidden;
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 375px) {
   .footer-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-nav__list--two-col {
     grid-template-columns: 1fr;
   }
 
@@ -2895,7 +2931,7 @@ details[open] > .faq-item__question::after {
     margin: var(--sp-10) 0;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    background: url("assets/activitiesBeach.jpeg") center/cover no-repeat;
+    background: url("../assets/activitiesBeach.jpeg") center/cover no-repeat;
     position: relative;
     display: flex;
     align-items: center;

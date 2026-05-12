@@ -1,52 +1,53 @@
-'use strict';
+"use strict";
 
 /* ─────────────────────────────────────────────────────────────
    1. GALLERY MODAL
    ───────────────────────────────────────────────────────────── */
 const GalleryModal = (() => {
-  const IMAGE_SERVICE = 'https://beta.imgservice.rentbyowner.com/640x300/';
+  const IMAGE_SERVICE = "https://beta.imgservice.rentbyowner.com/640x300/";
 
   // DOM refs
-  const modal        = document.getElementById('gallery-modal');
-  const overlay      = document.getElementById('gallery-overlay');
-  const gridEl       = document.getElementById('modal-image-grid');
-  const sliderImg    = document.getElementById('slider-img');
-  const sliderCounter= document.getElementById('slider-counter');
-  const viewAllBtn   = document.querySelector('.gallery__view-all');
-  const closeDesktop = document.getElementById('modal-close-btn');
-  const closeMobile  = document.getElementById('modal-close-btn-mobile');
-  const prevBtn      = document.getElementById('slider-prev');
-  const nextBtn      = document.getElementById('slider-next');
+  const modal = document.getElementById("gallery-modal");
+  const overlay = document.getElementById("gallery-overlay");
+  const gridEl = document.getElementById("modal-image-grid");
+  const sliderImg = document.getElementById("slider-img");
+  const sliderCounter = document.getElementById("slider-counter");
+  const viewAllBtn = document.querySelector(".gallery__view-all");
+  const closeDesktop = document.getElementById("modal-close-btn");
+  const closeMobile = document.getElementById("modal-close-btn-mobile");
+  const prevBtn = document.getElementById("slider-prev");
+  const nextBtn = document.getElementById("slider-next");
 
-  let images        = [];
-  let currentIndex  = 0;
-  let touchStartX   = 0;
-  let touchEndX     = 0;
+  let images = [];
+  let currentIndex = 0;
+  let touchStartX = 0;
+  let touchEndX = 0;
 
   /** Fetch image list from server */
   async function fetchImages() {
     try {
-      const res  = await fetch('/images');
+      const res = await fetch("/images");
       const data = await res.json();
       return Array.isArray(data) ? data : [];
     } catch (e) {
-      console.warn('[GalleryModal] Could not fetch images:', e.message);
+      console.warn("[GalleryModal] Could not fetch images:", e.message);
       return [];
     }
   }
 
   /** Populate desktop grid */
   function buildGrid(imgs) {
-    gridEl.innerHTML = '';
+    gridEl.innerHTML = "";
     if (!imgs.length) {
-      gridEl.innerHTML = '<p style="color:#fff;text-align:center;grid-column:1/-1">No images found in /public/images</p>';
+      gridEl.innerHTML =
+        '<p style="color:#fff;text-align:center;grid-column:1/-1">No images found in /public/images</p>';
       return;
     }
     imgs.forEach((src, i) => {
-      const img = document.createElement('img');
-      img.src  = src;
-      img.alt  = `Gallery image ${i + 1}`;
-      img.loading = 'lazy';
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Gallery image ${i + 1}`;
+      img.loading = "lazy";
       gridEl.appendChild(img);
     });
   }
@@ -54,8 +55,8 @@ const GalleryModal = (() => {
   /** Update mobile slider display */
   function updateSlider() {
     if (!images.length) return;
-    sliderImg.src        = images[currentIndex];
-    sliderImg.alt        = `Gallery image ${currentIndex + 1} of ${images.length}`;
+    sliderImg.src = images[currentIndex];
+    sliderImg.alt = `Gallery image ${currentIndex + 1} of ${images.length}`;
     sliderCounter.textContent = `${currentIndex + 1} / ${images.length}`;
   }
 
@@ -67,18 +68,18 @@ const GalleryModal = (() => {
     buildGrid(images);
     currentIndex = 0;
     updateSlider();
-    modal.hidden   = false;
+    modal.hidden = false;
     overlay.hidden = false;
     // Prevent background scroll on desktop
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     modal.focus();
   }
 
   /** Close modal */
   function closeModal() {
-    modal.hidden   = true;
+    modal.hidden = true;
     overlay.hidden = true;
-    document.body.style.overflow = '';
+    document.body.style.overflow = "";
   }
 
   /** Navigate slider */
@@ -89,7 +90,9 @@ const GalleryModal = (() => {
   }
 
   /** Touch swipe handling */
-  function onTouchStart(e) { touchStartX = e.changedTouches[0].screenX; }
+  function onTouchStart(e) {
+    touchStartX = e.changedTouches[0].screenX;
+  }
   function onTouchEnd(e) {
     touchEndX = e.changedTouches[0].screenX;
     const delta = touchStartX - touchEndX;
@@ -101,45 +104,47 @@ const GalleryModal = (() => {
   function init() {
     if (!viewAllBtn) return;
 
-    viewAllBtn.addEventListener('click', openModal);
-    closeDesktop.addEventListener('click', closeModal);
-    closeMobile.addEventListener('click', closeModal);
-    overlay.addEventListener('click', closeModal);
-    prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
-    nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+    viewAllBtn.addEventListener("click", openModal);
+    closeDesktop.addEventListener("click", closeModal);
+    closeMobile.addEventListener("click", closeModal);
+    overlay.addEventListener("click", closeModal);
+    prevBtn.addEventListener("click", () => goTo(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goTo(currentIndex + 1));
 
     // Keyboard nav
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener("keydown", (e) => {
       if (modal.hidden) return;
-      if (e.key === 'Escape')      closeModal();
-      if (e.key === 'ArrowLeft')   goTo(currentIndex - 1);
-      if (e.key === 'ArrowRight')  goTo(currentIndex + 1);
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") goTo(currentIndex - 1);
+      if (e.key === "ArrowRight") goTo(currentIndex + 1);
     });
 
     // Touch swipe on slider wrap
-    const sliderWrap = document.getElementById('slider-wrap');
+    const sliderWrap = document.getElementById("slider-wrap");
     if (sliderWrap) {
-      sliderWrap.addEventListener('touchstart', onTouchStart, { passive: true });
-      sliderWrap.addEventListener('touchend',   onTouchEnd,   { passive: true });
+      sliderWrap.addEventListener("touchstart", onTouchStart, {
+        passive: true,
+      });
+      sliderWrap.addEventListener("touchend", onTouchEnd, { passive: true });
     }
 
     initShowMore();
   }
 
   function initShowMore() {
-    const buttons = document.querySelectorAll('.btn-text');
+    const buttons = document.querySelectorAll(".btn-text");
     buttons.forEach((button) => {
-      const aboutText      = button.closest('.about-section__text');
-      const aboutAmenities = button.closest('.about-section__amenities');
-      const reviewCard     = button.closest('.review-card');
+      const aboutText = button.closest(".about-section__text");
+      const aboutAmenities = button.closest(".about-section__amenities");
+      const reviewCard = button.closest(".review-card");
       const target = aboutText || aboutAmenities || reviewCard;
       if (!target) return;
 
-      button.setAttribute('aria-expanded', 'false');
-      button.addEventListener('click', () => {
-        const isExpanded = target.classList.toggle('is-expanded');
-        button.textContent = isExpanded ? 'Show less' : 'Show more';
-        button.setAttribute('aria-expanded', String(isExpanded));
+      button.setAttribute("aria-expanded", "false");
+      button.addEventListener("click", () => {
+        const isExpanded = target.classList.toggle("is-expanded");
+        button.textContent = isExpanded ? "Show less" : "Show more";
+        button.setAttribute("aria-expanded", String(isExpanded));
       });
     });
   }
@@ -151,60 +156,63 @@ const GalleryModal = (() => {
    ───────────────────────────────────────────────────────────── */
 const Datepicker = (() => {
   const PRICE_PER_NIGHT = 2026;
-  const SEPARATOR = ' → ';
+  const SEPARATOR = " → ";
 
   function formatUSD(amount) {
-    return 'USD $' + amount.toLocaleString('en-US');
+    return "USD $" + amount.toLocaleString("en-US");
   }
 
   function formatDisplay(dateStr) {
-    if (!dateStr) return '';
-    const [y, m, d] = dateStr.split('-').map(Number);
-    return new Date(y, m - 1, d)
-      .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    if (!dateStr) return "";
+    const [y, m, d] = dateStr.split("-").map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
   }
 
   function nightsBetween(checkinStr, checkoutStr) {
-    const [y1, m1, d1] = checkinStr.split('-').map(Number);
-    const [y2, m2, d2] = checkoutStr.split('-').map(Number);
+    const [y1, m1, d1] = checkinStr.split("-").map(Number);
+    const [y2, m2, d2] = checkoutStr.split("-").map(Number);
     const a = new Date(y1, m1 - 1, d1);
     const b = new Date(y2, m2 - 1, d2);
     return Math.round((b - a) / (1000 * 60 * 60 * 24));
   }
 
   function init() {
-    const hiddenInput   = document.getElementById('hotel-datepicker');
-    const checkinDisp   = document.getElementById('checkin-display');
-    const checkoutDisp  = document.getElementById('checkout-display');
-    const checkinField  = document.getElementById('checkin-field');
-    const checkoutField = document.getElementById('checkout-field');
-    const pricePerEl    = document.getElementById('price-per-night');
-    const totalEl       = document.getElementById('total-price');
-    const statusEl      = document.getElementById('dates-status');
+    const hiddenInput = document.getElementById("hotel-datepicker");
+    const checkinDisp = document.getElementById("checkin-display");
+    const checkoutDisp = document.getElementById("checkout-display");
+    const checkinField = document.getElementById("checkin-field");
+    const checkoutField = document.getElementById("checkout-field");
+    const pricePerEl = document.getElementById("price-per-night");
+    const totalEl = document.getElementById("total-price");
+    const statusEl = document.getElementById("dates-status");
 
-    if (!hiddenInput || typeof HotelDatepicker === 'undefined') {
-      console.warn('[Datepicker] HotelDatepicker not loaded.');
+    if (!hiddenInput || typeof HotelDatepicker === "undefined") {
+      console.warn("[Datepicker] HotelDatepicker not loaded.");
       return;
     }
 
     if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
-    if (totalEl)    totalEl.textContent    = formatUSD(PRICE_PER_NIGHT);
-    if (statusEl)   statusEl.hidden        = true;
+    if (totalEl) totalEl.textContent = formatUSD(PRICE_PER_NIGHT);
+    if (statusEl) statusEl.hidden = true;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     const hdp = new HotelDatepicker(hiddenInput, {
-      format:          'YYYY-MM-DD',
-      infoFormat:      'YYYY-MM-DD',
-      separator:       SEPARATOR,
-      startOfWeek:     'sunday',
-      minNights:       1,
-      maxNights:       0,
-      autoClose:       true,
+      format: "YYYY-MM-DD",
+      infoFormat: "YYYY-MM-DD",
+      separator: SEPARATOR,
+      startOfWeek: "sunday",
+      minNights: 1,
+      maxNights: 0,
+      autoClose: true,
       hoveringTooltip: true,
-      showTopbar:      false,
-      singleMonth:     true,
+      showTopbar: false,
+      singleMonth: true,
 
       beforeShowDay(t) {
         const d = new Date(t);
@@ -213,80 +221,98 @@ const Datepicker = (() => {
       },
 
       onSelectRange() {
-        const raw = hiddenInput.value || '';
+        const raw = hiddenInput.value || "";
         const parts = raw.split(SEPARATOR);
-        const checkin  = parts[0] ? parts[0].trim() : '';
-        const checkout = parts[1] ? parts[1].trim() : '';
+        const checkin = parts[0] ? parts[0].trim() : "";
+        const checkout = parts[1] ? parts[1].trim() : "";
 
         if (!checkin || !checkout) return;
 
         if (checkinDisp) {
           checkinDisp.textContent = formatDisplay(checkin);
-          checkinDisp.classList.add('has-date');
+          checkinDisp.classList.add("has-date");
         }
         if (checkoutDisp) {
           checkoutDisp.textContent = formatDisplay(checkout);
-          checkoutDisp.classList.add('has-date');
+          checkoutDisp.classList.add("has-date");
         }
 
         const nights = nightsBetween(checkin, checkout);
         if (nights >= 1) {
           if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
-          if (totalEl)    totalEl.textContent    = formatUSD(nights * PRICE_PER_NIGHT);
-          if (statusEl)   statusEl.hidden        = false;
+          if (totalEl)
+            totalEl.textContent = formatUSD(nights * PRICE_PER_NIGHT);
+          if (statusEl) statusEl.hidden = false;
         }
       },
     });
 
     // ── Reposition calendar below date fields ──
     function repositionCalendar() {
-      const cal = document.querySelector('.datepicker');
-      const datesRow = document.getElementById('checkin-field')?.closest('.booking-card__dates');
+      const cal = document.querySelector(".datepicker");
+      const datesRow = document
+        .getElementById("checkin-field")
+        ?.closest(".booking-card__dates");
       if (!cal || !datesRow) return;
 
-      const rowRect  = datesRow.getBoundingClientRect();
-      const cardRect = datesRow.closest('.booking-card__inner').getBoundingClientRect();
+      const rowRect = datesRow.getBoundingClientRect();
+      const cardRect = datesRow
+        .closest(".booking-card__inner")
+        .getBoundingClientRect();
 
-      cal.style.position = 'absolute';
-      cal.style.top      = (rowRect.bottom - cardRect.top + 8) + 'px';
-      cal.style.left     = '0';
-      cal.style.right    = '0';
-      cal.style.width    = '100%';
-      cal.style.zIndex   = '9999';
+      cal.style.position = "absolute";
+      cal.style.top = rowRect.bottom - cardRect.top + 8 + "px";
+      cal.style.left = "0";
+      cal.style.right = "0";
+      cal.style.width = "100%";
+      cal.style.zIndex = "9999";
     }
 
     // ── Inject close button into calendar ──
     function injectCloseButton() {
-      const cal = document.querySelector('.datepicker');
-      if (!cal || cal.querySelector('.datepicker__close-btn')) return;
+      const cal = document.querySelector(".datepicker");
+      if (!cal || cal.querySelector(".datepicker__close-btn")) return;
 
-      const btn = document.createElement('button');
-      btn.className = 'datepicker__close-btn';
-      btn.textContent = '✕ Close';
-      btn.addEventListener('click', () => hdp.close());
+      const btn = document.createElement("button");
+      btn.className = "datepicker__close-btn";
+      btn.textContent = "✕ Close";
+      btn.addEventListener("click", () => hdp.close());
       cal.appendChild(btn);
     }
 
     // ── Observe calendar and reposition + inject button ──
     const observer = new MutationObserver(() => {
-      const cal = document.querySelector('.datepicker');
-      if (cal && cal.style.display !== 'none') {
+      const cal = document.querySelector(".datepicker");
+      if (cal && cal.style.display !== "none") {
         repositionCalendar();
         injectCloseButton();
       }
     });
 
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style"],
+    });
 
     // ── Click handlers ──
-    if (checkinField) checkinField.addEventListener('click', () => {
-      hdp.open();
-      setTimeout(() => { repositionCalendar(); injectCloseButton(); }, 10);
-    });
-    if (checkoutField) checkoutField.addEventListener('click', () => {
-      hdp.open();
-      setTimeout(() => { repositionCalendar(); injectCloseButton(); }, 10);
-    });
+    if (checkinField)
+      checkinField.addEventListener("click", () => {
+        hdp.open();
+        setTimeout(() => {
+          repositionCalendar();
+          injectCloseButton();
+        }, 10);
+      });
+    if (checkoutField)
+      checkoutField.addEventListener("click", () => {
+        hdp.open();
+        setTimeout(() => {
+          repositionCalendar();
+          injectCloseButton();
+        }, 10);
+      });
   }
 
   return { init };
@@ -301,10 +327,10 @@ const NearbyMap = (() => {
   let activeInfo = null;
 
   const ICON_DEFAULT = {
-    path: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z',
-    fillColor: '#c8a96b',
+    path: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+    fillColor: "#c8a96b",
     fillOpacity: 1,
-    strokeColor: '#fff',
+    strokeColor: "#fff",
     strokeWeight: 2,
     scale: 1.6,
     anchor: null,
@@ -312,35 +338,37 @@ const NearbyMap = (() => {
 
   const ICON_HOVER = {
     ...ICON_DEFAULT,
-    fillColor: '#e53e3e',
+    fillColor: "#e53e3e",
     scale: 1.9,
   };
 
   async function loadScript() {
     try {
-      const res = await fetch('/config');
+      const res = await fetch("/config");
       const data = await res.json();
       const key = data.mapsKey;
 
       if (!key) {
-        console.warn('[NearbyMap] No GOOGLE_MAPS_API_KEY set in .env — map disabled.');
+        console.warn(
+          "[NearbyMap] No GOOGLE_MAPS_API_KEY set in .env — map disabled."
+        );
         renderFallback();
         return;
       }
 
-      const script = document.createElement('script');
+      const script = document.createElement("script");
       script.async = true;
       script.defer = true;
       script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&callback=__aibrMapInit`;
       document.head.appendChild(script);
     } catch (err) {
-      console.warn('[NearbyMap] Could not load config:', err.message);
+      console.warn("[NearbyMap] Could not load config:", err.message);
       renderFallback();
     }
   }
 
   function renderFallback() {
-    const el = document.getElementById('nearby-map');
+    const el = document.getElementById("nearby-map");
     if (!el) return;
     el.innerHTML = `
       <iframe
@@ -351,7 +379,7 @@ const NearbyMap = (() => {
   }
 
   function init() {
-    const el = document.getElementById('nearby-map');
+    const el = document.getElementById("nearby-map");
     if (!el || !window.google) return;
 
     ICON_DEFAULT.anchor = new google.maps.Point(12, 22);
@@ -364,8 +392,8 @@ const NearbyMap = (() => {
       streetViewControl: false,
       fullscreenControl: false,
       styles: [
-        { featureType: 'poi', stylers: [{ visibility: 'off' }] },
-        { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+        { featureType: "poi", stylers: [{ visibility: "off" }] },
+        { featureType: "transit", stylers: [{ visibility: "off" }] },
       ],
     });
 
@@ -405,35 +433,45 @@ const NearbyMap = (() => {
       });
 
       const price = item.Property.Price
-        ? `<strong>$${Number(item.Property.Price).toLocaleString('en-US')}</strong>/night`
-        : '';
-      const city = item.GeoInfo?.City || '';
-      const country = item.GeoInfo?.Country || '';
+        ? `<strong>$${Number(item.Property.Price).toLocaleString(
+            "en-US"
+          )}</strong>/night`
+        : "";
+      const city = item.GeoInfo?.City || "";
+      const country = item.GeoInfo?.Country || "";
 
       const infoWindow = new google.maps.InfoWindow({
         content: `
           <div style="font-family:sans-serif;font-size:13px;line-height:1.5;max-width:200px;">
             <strong>${item.Property.PropertyName}</strong><br/>
-            <span style="color:#666;">${[city, country].filter(Boolean).join(', ')}</span><br/>
+            <span style="color:#666;">${[city, country]
+              .filter(Boolean)
+              .join(", ")}</span><br/>
             ${price}
           </div>`,
         pixelOffset: new google.maps.Size(0, -8),
       });
 
-      marker.addListener('click', () => {
+      marker.addListener("click", () => {
         if (activeInfo) activeInfo.close();
         infoWindow.open(map, marker);
         activeInfo = infoWindow;
         highlightCard(propId, true);
       });
 
-      marker.addListener('mouseover', () => {
-        marker.setIcon({ ...ICON_HOVER, anchor: new google.maps.Point(12, 22) });
+      marker.addListener("mouseover", () => {
+        marker.setIcon({
+          ...ICON_HOVER,
+          anchor: new google.maps.Point(12, 22),
+        });
         highlightCard(propId, false);
       });
 
-      marker.addListener('mouseout', () => {
-        marker.setIcon({ ...ICON_DEFAULT, anchor: new google.maps.Point(12, 22) });
+      marker.addListener("mouseout", () => {
+        marker.setIcon({
+          ...ICON_DEFAULT,
+          anchor: new google.maps.Point(12, 22),
+        });
         clearCardHighlight();
       });
 
@@ -449,27 +487,34 @@ const NearbyMap = (() => {
   function highlightMarker(propId) {
     const entry = markers[String(propId)];
     if (!entry) return;
-    entry.marker.setIcon({ ...ICON_HOVER, anchor: new google.maps.Point(12, 22) });
+    entry.marker.setIcon({
+      ...ICON_HOVER,
+      anchor: new google.maps.Point(12, 22),
+    });
     if (map) map.panTo(entry.marker.getPosition());
   }
 
   function resetMarker(propId) {
     const entry = markers[String(propId)];
     if (!entry) return;
-    entry.marker.setIcon({ ...ICON_DEFAULT, anchor: new google.maps.Point(12, 22) });
+    entry.marker.setIcon({
+      ...ICON_DEFAULT,
+      anchor: new google.maps.Point(12, 22),
+    });
   }
 
   function highlightCard(propId, scroll) {
     clearCardHighlight();
     const card = document.querySelector(`.resort-card[data-id="${propId}"]`);
     if (!card) return;
-    card.classList.add('is-highlighted');
-    if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    card.classList.add("is-highlighted");
+    if (scroll) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function clearCardHighlight() {
-    document.querySelectorAll('.resort-card.is-highlighted')
-      .forEach(c => c.classList.remove('is-highlighted'));
+    document
+      .querySelectorAll(".resort-card.is-highlighted")
+      .forEach((c) => c.classList.remove("is-highlighted"));
   }
 
   return { loadScript, init, update, highlightMarker, resetMarker };
@@ -479,7 +524,7 @@ const NearbyMap = (() => {
    5. NEARBY PROPERTIES  — Fetch and display nearby properties
    ───────────────────────────────────────────────────────────── */
 const NearbyProperties = (() => {
-  const FAVORITES_KEY = 'favoriteProperties';
+  const FAVORITES_KEY = "favoriteProperties";
   let currentItems = [];
 
   function getFavorites() {
@@ -487,7 +532,7 @@ const NearbyProperties = (() => {
       const favs = localStorage.getItem(FAVORITES_KEY);
       return favs ? JSON.parse(favs) : [];
     } catch (e) {
-      console.error('Error getting favorites:', e);
+      console.error("Error getting favorites:", e);
       return [];
     }
   }
@@ -496,7 +541,7 @@ const NearbyProperties = (() => {
     try {
       localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
     } catch (e) {
-      console.error('Error setting favorites:', e);
+      console.error("Error setting favorites:", e);
     }
   }
 
@@ -524,7 +569,7 @@ const NearbyProperties = (() => {
   }
 
   function formatUSD(amount) {
-    return 'USD $' + amount.toLocaleString('en-US');
+    return "USD $" + amount.toLocaleString("en-US");
   }
 
   function renderProperty(item) {
@@ -533,28 +578,32 @@ const NearbyProperties = (() => {
     const partner = item.Partner;
 
     const imageUrl = `https://beta.imgservice.rentbyowner.com/640x300/${prop.FeatureImage}`;
-    const topAmenities = prop.TopAmenities.slice(0, 3).map(a => a.Name).join(' &bull; ');
+    const topAmenities = prop.TopAmenities.slice(0, 3)
+      .map((a) => a.Name)
+      .join(" &bull; ");
 
-    let platformClass = '';
-    let platformText = '';
-    if (partner.PropertyType.toLowerCase().includes('booking')) {
-      platformClass = 'resort-card__platform-booking';
-      platformText = 'Booking.com';
-    } else if (partner.PropertyType.toLowerCase().includes('vrbo')) {
-      platformClass = 'resort-card__platform-vrbo';
-      platformText = 'Vrbo';
+    let platformClass = "";
+    let platformText = "";
+    if (partner.PropertyType.toLowerCase().includes("booking")) {
+      platformClass = "resort-card__platform-booking";
+      platformText = "Booking.com";
+    } else if (partner.PropertyType.toLowerCase().includes("vrbo")) {
+      platformClass = "resort-card__platform-vrbo";
+      platformText = "Vrbo";
     } else {
-      platformClass = 'resort-card__platform-expedia';
-      platformText = 'Expedia';
+      platformClass = "resort-card__platform-expedia";
+      platformText = "Expedia";
     }
 
     const isFav = isFavorited(item.ID);
-    const favClass = isFav ? 'is-fav' : '';
+    const favClass = isFav ? "is-fav" : "";
 
     return `
       <article class="resort-card" data-id="${item.ID}">
         <div class="resort-card__img-wrap">
-          <img src="${imageUrl}" alt="${prop.PropertyName}" class="resort-card__img" loading="lazy" />
+          <img src="${imageUrl}" alt="${
+      prop.PropertyName
+    }" class="resort-card__img" loading="lazy" />
           <div class="resort-card__actions">
             <button class="resort-card__action-btn" aria-label="Share">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -567,17 +616,23 @@ const NearbyProperties = (() => {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
               </svg>
             </button>
-            <button class="resort-card__action-btn ${favClass}" data-id="${item.ID}" aria-label="Favorite">
+            <button class="resort-card__action-btn ${favClass}" data-id="${
+      item.ID
+    }" aria-label="Favorite">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
               </svg>
             </button>
           </div>
-          <span class="resort-card__price-overlay">From ${formatUSD(prop.CachePrice)}</span>
+          <span class="resort-card__price-overlay">From ${formatUSD(
+            prop.CachePrice
+          )}</span>
         </div>
         <div class="resort-card__body">
           <div class="resort-card__meta-row">
-            <span class="resort-card__rating">&#9733; ${prop.ReviewScore || 5.0} <span>(${prop.Counts.Reviews || 0} Reviews)</span></span>
+            <span class="resort-card__rating">&#9733; ${
+              prop.ReviewScore || 5.0
+            } <span>(${prop.Counts.Reviews || 0} Reviews)</span></span>
             <span class="resort-card__badge">${prop.PropertyType}</span>
           </div>
           <h3 class="resort-card__name">${prop.PropertyName}</h3>
@@ -585,7 +640,9 @@ const NearbyProperties = (() => {
           <p class="resort-card__location">${geo.Display}</p>
           <div class="resort-card__footer">
             <span class="${platformClass}">${platformText}</span>
-            <a href="${partner.URL}" class="btn btn--orange" target="_blank">View Availability</a>
+            <a href="${
+              partner.URL
+            }" class="btn btn--orange" target="_blank">View Availability</a>
           </div>
         </div>
       </article>
@@ -593,7 +650,7 @@ const NearbyProperties = (() => {
   }
 
   function renderProperties(properties) {
-    const container = document.getElementById('nearby-cards-container');
+    const container = document.getElementById("nearby-cards-container");
     if (!container) return;
 
     currentItems = properties.slice();
@@ -603,32 +660,36 @@ const NearbyProperties = (() => {
       const row = properties.slice(i, i + 3);
       rows.push(`
         <div class="resort-cards">
-          ${row.map(renderProperty).join('')}
+          ${row.map(renderProperty).join("")}
         </div>
       `);
     }
 
-    container.innerHTML = rows.join('');
+    container.innerHTML = rows.join("");
 
-    container.querySelectorAll('.resort-card__action-btn[data-id]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const id = btn.dataset.id;
-        toggleFavorite(id);
-        btn.classList.toggle('is-fav');
+    container
+      .querySelectorAll(".resort-card__action-btn[data-id]")
+      .forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const id = btn.dataset.id;
+          toggleFavorite(id);
+          btn.classList.toggle("is-fav");
+        });
       });
-    });
 
-    container.querySelectorAll('.resort-card').forEach(card => {
-      const propId = card.getAttribute('data-id');
-      card.addEventListener('mouseenter', () => NearbyMap.highlightMarker(propId));
-      card.addEventListener('mouseleave', () => NearbyMap.resetMarker(propId));
+    container.querySelectorAll(".resort-card").forEach((card) => {
+      const propId = card.getAttribute("data-id");
+      card.addEventListener("mouseenter", () =>
+        NearbyMap.highlightMarker(propId)
+      );
+      card.addEventListener("mouseleave", () => NearbyMap.resetMarker(propId));
     });
 
     NearbyMap.update(properties);
   }
 
-  async function fetchProperties(sort = 'most_popular') {
+  async function fetchProperties(sort = "most_popular") {
     const limit = getLimit();
     try {
       const response = await fetch(`/get-property?sort=${sort}&limit=${limit}`);
@@ -636,20 +697,20 @@ const NearbyProperties = (() => {
       if (data.success && data.data) {
         renderProperties(data.data);
       } else {
-        console.error('Failed to fetch properties:', data.error);
+        console.error("Failed to fetch properties:", data.error);
       }
     } catch (error) {
-      console.error('Error fetching properties:', error);
+      console.error("Error fetching properties:", error);
     }
   }
 
   function init() {
-    const dropdown = document.getElementById('property-sort');
+    const dropdown = document.getElementById("property-sort");
     if (!dropdown) return;
 
     fetchProperties();
 
-    dropdown.addEventListener('change', (e) => {
+    dropdown.addEventListener("change", (e) => {
       fetchProperties(e.target.value);
     });
   }
@@ -665,4 +726,3 @@ NearbyMap.loadScript();
 // Global callback referenced by the Maps script src
 window.__aibrMapInit = () => NearbyMap.init();
 window.NearbyMap = NearbyMap;
-
