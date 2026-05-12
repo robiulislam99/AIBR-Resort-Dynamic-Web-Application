@@ -219,10 +219,6 @@ h6 {
 }
 
 /* Primary nav */
-.site-nav {
-  /* inherits from left group */
-}
-
 .site-nav__list {
   display: flex;
   align-items: center;
@@ -682,10 +678,6 @@ h6 {
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-10);
   margin-bottom: var(--sp-6);
-}
-
-.about-section__text {
-  /* left column */
 }
 
 /* RIGHT: Room-Specific Amenities */
@@ -2350,9 +2342,7 @@ details[open] > .faq-item__question::after {
 }
 
 /* ---- Footer body (nav + bottom) ---- */
-.footer-body {
-  /* sits naturally below newsletter */
-}
+ 
 
 /* Horizontal rule */
 .footer-rule {
