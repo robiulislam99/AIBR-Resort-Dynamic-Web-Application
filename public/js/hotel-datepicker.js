@@ -391,6 +391,7 @@ var HotelDatepicker = (function (fecha) {
       generateId() {
         // Generate an unique ID for each datepicker
         // Use input ID if set
+
         if (this.input.id) {
           return this.input.id;
           // Otherwise get the instance id

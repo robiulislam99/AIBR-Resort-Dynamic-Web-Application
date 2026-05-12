@@ -157,7 +157,6 @@ const Datepicker = (() => {
     return 'USD $' + amount.toLocaleString('en-US');
   }
 
-  // "2026-06-15" → "Jun 15, 2026"  (no timezone shift)
   function formatDisplay(dateStr) {
     if (!dateStr) return '';
     const [y, m, d] = dateStr.split('-').map(Number);
@@ -165,7 +164,6 @@ const Datepicker = (() => {
       .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
-  // Safe night diff — avoids DST/timezone issues
   function nightsBetween(checkinStr, checkoutStr) {
     const [y1, m1, d1] = checkinStr.split('-').map(Number);
     const [y2, m2, d2] = checkoutStr.split('-').map(Number);
@@ -189,7 +187,6 @@ const Datepicker = (() => {
       return;
     }
 
-    // Initial state
     if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
     if (totalEl)    totalEl.textContent    = formatUSD(PRICE_PER_NIGHT);
     if (statusEl)   statusEl.hidden        = true;
@@ -216,7 +213,6 @@ const Datepicker = (() => {
       },
 
       onSelectRange() {
-        // ✅ FIX: Read from the hidden input value, split by separator
         const raw = hiddenInput.value || '';
         const parts = raw.split(SEPARATOR);
         const checkin  = parts[0] ? parts[0].trim() : '';
@@ -224,7 +220,6 @@ const Datepicker = (() => {
 
         if (!checkin || !checkout) return;
 
-        // Update display spans
         if (checkinDisp) {
           checkinDisp.textContent = formatDisplay(checkin);
           checkinDisp.classList.add('has-date');
@@ -234,9 +229,7 @@ const Datepicker = (() => {
           checkoutDisp.classList.add('has-date');
         }
 
-        // ✅ FIX: Use timezone-safe night calculation
         const nights = nightsBetween(checkin, checkout);
-
         if (nights >= 1) {
           if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
           if (totalEl)    totalEl.textContent    = formatUSD(nights * PRICE_PER_NIGHT);
@@ -244,41 +237,56 @@ const Datepicker = (() => {
         }
       },
     });
-    // Reposition the calendar below the date fields after it opens
-function repositionCalendar() {
-  const cal = document.querySelector('.datepicker');
-  const datesRow = document.getElementById('checkin-field')?.closest('.booking-card__dates');
-  if (!cal || !datesRow) return;
 
-  const rowRect = datesRow.getBoundingClientRect();
-  const cardRect = datesRow.closest('.booking-card__inner').getBoundingClientRect();
+    // ── Reposition calendar below date fields ──
+    function repositionCalendar() {
+      const cal = document.querySelector('.datepicker');
+      const datesRow = document.getElementById('checkin-field')?.closest('.booking-card__dates');
+      if (!cal || !datesRow) return;
 
-  // Position relative to .booking-card__inner
-  cal.style.position = 'absolute';
-  cal.style.top      = (rowRect.bottom - cardRect.top + 8) + 'px';
-  cal.style.left     = '0';
-  cal.style.right    = '0';
-  cal.style.width    = '100%';
-  cal.style.zIndex   = '9999';
-}
+      const rowRect  = datesRow.getBoundingClientRect();
+      const cardRect = datesRow.closest('.booking-card__inner').getBoundingClientRect();
 
-// Observe calendar appearing in DOM and reposition it
-const observer = new MutationObserver(() => {
-  const cal = document.querySelector('.datepicker');
-  if (cal && cal.style.display !== 'none') {
-    repositionCalendar();
-  }
-});
+      cal.style.position = 'absolute';
+      cal.style.top      = (rowRect.bottom - cardRect.top + 8) + 'px';
+      cal.style.left     = '0';
+      cal.style.right    = '0';
+      cal.style.width    = '100%';
+      cal.style.zIndex   = '9999';
+    }
 
-observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    // ── Inject close button into calendar ──
+    function injectCloseButton() {
+      const cal = document.querySelector('.datepicker');
+      if (!cal || cal.querySelector('.datepicker__close-btn')) return;
 
-// Also reposition on click open
-if (checkinField)  checkinField.addEventListener('click',  () => { hdp.open(); setTimeout(repositionCalendar, 10); });
-if (checkoutField) checkoutField.addEventListener('click', () => { hdp.open(); setTimeout(repositionCalendar, 10); });
+      const btn = document.createElement('button');
+      btn.className = 'datepicker__close-btn';
+      btn.textContent = '✕ Close';
+      btn.addEventListener('click', () => hdp.close());
+      cal.appendChild(btn);
+    }
 
-    // Clicking either field opens the calendar
-    if (checkinField)  checkinField.addEventListener('click',  () => hdp.open());
-    if (checkoutField) checkoutField.addEventListener('click', () => hdp.open());
+    // ── Observe calendar and reposition + inject button ──
+    const observer = new MutationObserver(() => {
+      const cal = document.querySelector('.datepicker');
+      if (cal && cal.style.display !== 'none') {
+        repositionCalendar();
+        injectCloseButton();
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+
+    // ── Click handlers ──
+    if (checkinField) checkinField.addEventListener('click', () => {
+      hdp.open();
+      setTimeout(() => { repositionCalendar(); injectCloseButton(); }, 10);
+    });
+    if (checkoutField) checkoutField.addEventListener('click', () => {
+      hdp.open();
+      setTimeout(() => { repositionCalendar(); injectCloseButton(); }, 10);
+    });
   }
 
   return { init };

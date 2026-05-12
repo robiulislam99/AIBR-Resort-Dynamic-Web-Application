@@ -239,3 +239,24 @@
 .datepicker {
   z-index: 9999 !important;
 }
+.datepicker__close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10000;
+  background: #1a56db;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgba(26, 86, 219, 0.3);
+  transition: background 0.15s;
+}
+
+.datepicker__close-btn:hover {
+  background: #1648c0;
+}
