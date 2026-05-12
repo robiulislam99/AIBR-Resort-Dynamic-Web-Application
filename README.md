@@ -111,12 +111,6 @@ gallery1.jpeg
 home1.jpeg … home5.jpeg
 ```
 
-#### Step 6 — Start the server
-
-**For development** (auto-restarts when you save a file):
-```bash
-npm run dev
-```
 
 **For production / normal run:**
 ```bash
