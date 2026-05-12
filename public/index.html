@@ -1010,23 +1010,30 @@
         <!-- /property-hero__left -->
 
         <!-- Right: Booking card (sticky) -->
-        <aside class="booking-card" aria-label="Check availability">
+<aside class="booking-card" aria-label="Check availability">
   <div class="booking-card__inner">
 
     <h2 class="booking-card__heading">Check Villa Availability</h2>
 
     <!-- Date pickers -->
-    <!-- Date pickers -->
+
 <div class="booking-card__dates">
-  <div class="booking-card__date-field">
-    <label for="checkin-date" class="booking-card__label">Check-in</label>
-    <input type="text" id="checkin-date" class="booking-card__input" placeholder="Add date" readonly />
+  <div class="booking-card__date-field" id="checkin-field">
+    <label class="booking-card__label">CHECK-IN</label>
+    <span class="booking-card__date-value" id="checkin-display">Select date</span>
   </div>
-  <div class="booking-card__date-field">
-    <label for="checkout-date" class="booking-card__label">Check-out</label>
-    <input type="text" id="checkout-date" class="booking-card__input" placeholder="Add date" readonly />
+
+  <div class="booking-card__date-divider" aria-hidden="true"></div>
+
+  <div class="booking-card__date-field" id="checkout-field">
+    <label class="booking-card__label">CHECK-OUT</label>
+    <span class="booking-card__date-value" id="checkout-display">Select date</span>
   </div>
 </div>
+
+<!-- Hidden input hotel-datepicker attaches to -->
+<input type="text" id="hotel-datepicker"
+  style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
     <p class="booking-card__available" id="dates-status" hidden>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0b6e4f"/><polyline points="7 12 10.5 15.5 17 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Dates selected are available

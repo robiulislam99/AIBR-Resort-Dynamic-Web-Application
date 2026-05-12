@@ -147,109 +147,138 @@ const GalleryModal = (() => {
   return { init };
 })();
 /* ─────────────────────────────────────────────────────────────
-   3. DATEPICKER  — Hotel datepicker + price calculation
+   3. DATEPICKER  — Hotel datepicker calendar + price calculation
    ───────────────────────────────────────────────────────────── */
 const Datepicker = (() => {
   const PRICE_PER_NIGHT = 2026;
+  const SEPARATOR = ' → ';
 
   function formatUSD(amount) {
     return 'USD $' + amount.toLocaleString('en-US');
   }
 
+  // "2026-06-15" → "Jun 15, 2026"  (no timezone shift)
+  function formatDisplay(dateStr) {
+    if (!dateStr) return '';
+    const [y, m, d] = dateStr.split('-').map(Number);
+    return new Date(y, m - 1, d)
+      .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  // Safe night diff — avoids DST/timezone issues
+  function nightsBetween(checkinStr, checkoutStr) {
+    const [y1, m1, d1] = checkinStr.split('-').map(Number);
+    const [y2, m2, d2] = checkoutStr.split('-').map(Number);
+    const a = new Date(y1, m1 - 1, d1);
+    const b = new Date(y2, m2 - 1, d2);
+    return Math.round((b - a) / (1000 * 60 * 60 * 24));
+  }
+
   function init() {
-    const checkinInput = document.getElementById('checkin-date');
-    const checkoutInput = document.getElementById('checkout-date');
-    if (!checkinInput || !checkoutInput || typeof HotelDatepicker === 'undefined') return;
+    const hiddenInput   = document.getElementById('hotel-datepicker');
+    const checkinDisp   = document.getElementById('checkin-display');
+    const checkoutDisp  = document.getElementById('checkout-display');
+    const checkinField  = document.getElementById('checkin-field');
+    const checkoutField = document.getElementById('checkout-field');
+    const pricePerEl    = document.getElementById('price-per-night');
+    const totalEl       = document.getElementById('total-price');
+    const statusEl      = document.getElementById('dates-status');
+
+    if (!hiddenInput || typeof HotelDatepicker === 'undefined') {
+      console.warn('[Datepicker] HotelDatepicker not loaded.');
+      return;
+    }
+
+    // Initial state
+    if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
+    if (totalEl)    totalEl.textContent    = formatUSD(PRICE_PER_NIGHT);
+    if (statusEl)   statusEl.hidden        = true;
 
     const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    // Disable checkout initially
-    checkoutInput.disabled = true;
+    const hdp = new HotelDatepicker(hiddenInput, {
+      format:          'YYYY-MM-DD',
+      infoFormat:      'YYYY-MM-DD',
+      separator:       SEPARATOR,
+      startOfWeek:     'sunday',
+      minNights:       1,
+      maxNights:       0,
+      autoClose:       true,
+      hoveringTooltip: true,
+      showTopbar:      false,
+      singleMonth:     true,
 
-    const checkinHdp = new HotelDatepicker(checkinInput, {
-      format: 'YYYY-MM-DD',
-      startOfWeek: 'sunday',
-      enableCheckout: false,
-      animationSpeed: '0.3s',
-      hoveringTooltip: false,
-      autoClose: false,
-      i18n: {
-        selected: 'Check-in date:',
-        button: 'Close',
-        clearButton: 'Clear',
-      },
-      // Block past dates
       beforeShowDay(t) {
         const d = new Date(t);
         d.setHours(0, 0, 0, 0);
-        today.setHours(0, 0, 0, 0);
         return d >= today;
       },
-      onSelect(date) {
-        const start = checkinHdp.getDateString(new Date(date), 'YYYY-MM-DD');
-        checkinInput.value = start;
-        // Enable checkout
-        checkoutInput.disabled = false;
-        // Set checkout start date to next day
-        const nextDay = new Date(date + 86400000); // 24 hours in ms
-        checkoutHdp.setStartDate(nextDay);
-        // Close the datepicker
-        checkinHdp.close();
-      },
-    });
 
-    const checkoutHdp = new HotelDatepicker(checkoutInput, {
-      format: 'YYYY-MM-DD',
-      startOfWeek: 'sunday',
-      enableCheckout: false,
-      animationSpeed: '0.3s',
-      hoveringTooltip: false,
-      autoClose: false,
-      i18n: {
-        selected: 'Check-out date:',
-        button: 'Close',
-        clearButton: 'Clear',
-      },
-      // Block dates before checkin
-      beforeShowDay(t) {
-        const checkinValue = checkinInput.value;
-        if (!checkinValue) return true; // Allow all if no checkin
-        const checkinDate = new Date(checkinValue);
-        const d = new Date(t);
-        d.setHours(0, 0, 0, 0);
-        checkinDate.setHours(0, 0, 0, 0);
-        return d > checkinDate;
-      },
-      onSelect(date) {
-        const end = checkoutHdp.getDateString(new Date(date), 'YYYY-MM-DD');
-        checkoutInput.value = end;
-        // Calculate price
-        const startDate = new Date(checkinInput.value);
-        const endDate = new Date(date);
-        const nights = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
-        if (nights >= 1) {
-          const total = nights * PRICE_PER_NIGHT;
-          document.getElementById('price-per-night').textContent = formatUSD(PRICE_PER_NIGHT);
-          document.getElementById('total-price').textContent = formatUSD(total);
-          const statusEl = document.getElementById('dates-status');
-          if (statusEl) statusEl.hidden = false;
+      onSelectRange() {
+        // ✅ FIX: Read from the hidden input value, split by separator
+        const raw = hiddenInput.value || '';
+        const parts = raw.split(SEPARATOR);
+        const checkin  = parts[0] ? parts[0].trim() : '';
+        const checkout = parts[1] ? parts[1].trim() : '';
+
+        if (!checkin || !checkout) return;
+
+        // Update display spans
+        if (checkinDisp) {
+          checkinDisp.textContent = formatDisplay(checkin);
+          checkinDisp.classList.add('has-date');
         }
-        // Close the datepicker
-        checkoutHdp.close();
+        if (checkoutDisp) {
+          checkoutDisp.textContent = formatDisplay(checkout);
+          checkoutDisp.classList.add('has-date');
+        }
+
+        // ✅ FIX: Use timezone-safe night calculation
+        const nights = nightsBetween(checkin, checkout);
+
+        if (nights >= 1) {
+          if (pricePerEl) pricePerEl.textContent = formatUSD(PRICE_PER_NIGHT);
+          if (totalEl)    totalEl.textContent    = formatUSD(nights * PRICE_PER_NIGHT);
+          if (statusEl)   statusEl.hidden        = false;
+        }
       },
     });
+    // Reposition the calendar below the date fields after it opens
+function repositionCalendar() {
+  const cal = document.querySelector('.datepicker');
+  const datesRow = document.getElementById('checkin-field')?.closest('.booking-card__dates');
+  if (!cal || !datesRow) return;
 
-    // Also open when clicking anywhere on the date field wrapper or label
-    document.querySelectorAll('.booking-card__date-field').forEach((field) => {
-      const input = field.querySelector('input');
-      if (input === checkinInput) {
-        field.addEventListener('click', () => checkinHdp.open());
-      } else if (input === checkoutInput) {
-        field.addEventListener('click', () => {
-          if (!checkoutInput.disabled) checkoutHdp.open();
-        });
-      }
-    });
+  const rowRect = datesRow.getBoundingClientRect();
+  const cardRect = datesRow.closest('.booking-card__inner').getBoundingClientRect();
+
+  // Position relative to .booking-card__inner
+  cal.style.position = 'absolute';
+  cal.style.top      = (rowRect.bottom - cardRect.top + 8) + 'px';
+  cal.style.left     = '0';
+  cal.style.right    = '0';
+  cal.style.width    = '100%';
+  cal.style.zIndex   = '9999';
+}
+
+// Observe calendar appearing in DOM and reposition it
+const observer = new MutationObserver(() => {
+  const cal = document.querySelector('.datepicker');
+  if (cal && cal.style.display !== 'none') {
+    repositionCalendar();
+  }
+});
+
+observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+
+// Also reposition on click open
+if (checkinField)  checkinField.addEventListener('click',  () => { hdp.open(); setTimeout(repositionCalendar, 10); });
+if (checkoutField) checkoutField.addEventListener('click', () => { hdp.open(); setTimeout(repositionCalendar, 10); });
+
+    // Clicking either field opens the calendar
+    if (checkinField)  checkinField.addEventListener('click',  () => hdp.open());
+    if (checkoutField) checkoutField.addEventListener('click', () => hdp.open());
   }
 
   return { init };

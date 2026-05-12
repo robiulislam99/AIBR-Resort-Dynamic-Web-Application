@@ -182,3 +182,60 @@
 
 /* Card map-hover highlight */
 .resort-card.is-highlighted { outline:2px solid #c8a96b; outline-offset:2px; }
+
+
+/* ── Booking Card Datepicker ── */
+.booking-card__dates {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.booking-card__dates:hover {
+  border-color: #c8a96b;
+}
+
+.booking-card__date-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.booking-card__date-divider {
+  width: 1px;
+  background: #ccc;
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+
+.booking-card__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.booking-card__date-value {
+  font-size: 14px;
+  color: #aaa;
+  font-family: inherit;
+}
+
+.booking-card__date-value.has-date {
+  color: #222;
+}
+
+/* Force datepicker to appear below the date fields */
+.datepicker {
+  z-index: 9999 !important;
+}
