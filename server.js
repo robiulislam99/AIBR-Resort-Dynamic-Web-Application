@@ -64,6 +64,15 @@ app.get('/images', (req, res) => {
   }
 });
 
+/**
+ * GET /config
+ * Sends only the Maps API key to the frontend — key never appears in committed code.
+ */
+console.log('[server] Registering route: GET /config');
+app.get('/config', (req, res) => {
+  res.json({ mapsKey: process.env.GOOGLE_MAPS_API_KEY || '' });
+});
+
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
 

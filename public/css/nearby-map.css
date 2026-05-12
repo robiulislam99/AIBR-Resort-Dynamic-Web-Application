@@ -1,0 +1,49 @@
+/* ── Nearby Properties Map Layout ── */
+.other-resorts__layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  align-items: start;
+}
+
+.other-resorts__cards-col {
+  display: grid;
+  gap: 24px;
+}
+
+.other-resorts__map-col {
+  position: sticky;
+  top: 24px;
+}
+
+#nearby-map {
+  width: 100%;
+  height: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8e0d8;
+}
+
+/* Map marker label style (set via JS) */
+.map-marker-label {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.resort-card.is-highlighted {
+  border-color: #e53e3e;
+  box-shadow: 0 12px 35px rgba(229, 62, 62, 0.18);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .other-resorts__layout {
+    grid-template-columns: 1fr;
+  }
+  .other-resorts__map-col {
+    position: static;
+  }
+  #nearby-map {
+    height: 320px;
+  }
+}

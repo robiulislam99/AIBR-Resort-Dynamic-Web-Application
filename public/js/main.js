@@ -256,10 +256,194 @@ const Datepicker = (() => {
 })();
 
 /* ─────────────────────────────────────────────────────────────
-   4. PROPERTIES  — Fetch and display nearby properties
+   4. NEARBY MAP — Google Maps with marker ↔ card hover sync
    ───────────────────────────────────────────────────────────── */
-const Properties = (() => {
+const NearbyMap = (() => {
+  let map = null;
+  let markers = {};
+  let activeInfo = null;
+
+  const ICON_DEFAULT = {
+    path: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z',
+    fillColor: '#c8a96b',
+    fillOpacity: 1,
+    strokeColor: '#fff',
+    strokeWeight: 2,
+    scale: 1.6,
+    anchor: null,
+  };
+
+  const ICON_HOVER = {
+    ...ICON_DEFAULT,
+    fillColor: '#e53e3e',
+    scale: 1.9,
+  };
+
+  async function loadScript() {
+    try {
+      const res = await fetch('/config');
+      const data = await res.json();
+      const key = data.mapsKey;
+
+      if (!key) {
+        console.warn('[NearbyMap] No GOOGLE_MAPS_API_KEY set in .env — map disabled.');
+        renderFallback();
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.defer = true;
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&callback=__aibrMapInit`;
+      document.head.appendChild(script);
+    } catch (err) {
+      console.warn('[NearbyMap] Could not load config:', err.message);
+      renderFallback();
+    }
+  }
+
+  function renderFallback() {
+    const el = document.getElementById('nearby-map');
+    if (!el) return;
+    el.innerHTML = `
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60731.51!2d-68.4847!3d18.4636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ea897c5d0b8d4f5%3A0x1!2sCap%20Cana%2C%20Dominican%20Republic!5e0!3m2!1sen!2sus!4v1700000000000"
+        width="100%" height="100%" style="border:0;border-radius:12px;" allowfullscreen
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Nearby resorts map"></iframe>`;
+  }
+
+  function init() {
+    const el = document.getElementById('nearby-map');
+    if (!el || !window.google) return;
+
+    ICON_DEFAULT.anchor = new google.maps.Point(12, 22);
+    ICON_HOVER.anchor = new google.maps.Point(12, 22);
+
+    map = new google.maps.Map(el, {
+      center: { lat: 18.46, lng: -68.48 },
+      zoom: 5,
+      mapTypeControl: false,
+      streetViewControl: false,
+      fullscreenControl: false,
+      styles: [
+        { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+        { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+      ],
+    });
+
+    const current = NearbyProperties.getCurrent();
+    if (current.length) update(current);
+  }
+
+  function clearMarkers() {
+    Object.values(markers).forEach(({ marker, infoWindow }) => {
+      infoWindow.close();
+      marker.setMap(null);
+    });
+    markers = {};
+    activeInfo = null;
+  }
+
+  function update(items) {
+    if (!map) return;
+    clearMarkers();
+
+    const bounds = new google.maps.LatLngBounds();
+    let placed = 0;
+
+    items.forEach((item) => {
+      const lat = parseFloat(item.GeoInfo?.Lat);
+      const lng = parseFloat(item.GeoInfo?.Lng);
+      const propId = String(item.ID);
+
+      if (isNaN(lat) || isNaN(lng)) return;
+      const pos = { lat, lng };
+
+      const marker = new google.maps.Marker({
+        position: pos,
+        map,
+        title: item.Property.PropertyName,
+        icon: { ...ICON_DEFAULT, anchor: new google.maps.Point(12, 22) },
+      });
+
+      const price = item.Property.Price
+        ? `<strong>$${Number(item.Property.Price).toLocaleString('en-US')}</strong>/night`
+        : '';
+      const city = item.GeoInfo?.City || '';
+      const country = item.GeoInfo?.Country || '';
+
+      const infoWindow = new google.maps.InfoWindow({
+        content: `
+          <div style="font-family:sans-serif;font-size:13px;line-height:1.5;max-width:200px;">
+            <strong>${item.Property.PropertyName}</strong><br/>
+            <span style="color:#666;">${[city, country].filter(Boolean).join(', ')}</span><br/>
+            ${price}
+          </div>`,
+        pixelOffset: new google.maps.Size(0, -8),
+      });
+
+      marker.addListener('click', () => {
+        if (activeInfo) activeInfo.close();
+        infoWindow.open(map, marker);
+        activeInfo = infoWindow;
+        highlightCard(propId, true);
+      });
+
+      marker.addListener('mouseover', () => {
+        marker.setIcon({ ...ICON_HOVER, anchor: new google.maps.Point(12, 22) });
+        highlightCard(propId, false);
+      });
+
+      marker.addListener('mouseout', () => {
+        marker.setIcon({ ...ICON_DEFAULT, anchor: new google.maps.Point(12, 22) });
+        clearCardHighlight();
+      });
+
+      markers[propId] = { marker, infoWindow };
+      bounds.extend(pos);
+      placed++;
+    });
+
+    if (placed > 1) map.fitBounds(bounds);
+    if (placed === 1) map.setZoom(12);
+  }
+
+  function highlightMarker(propId) {
+    const entry = markers[String(propId)];
+    if (!entry) return;
+    entry.marker.setIcon({ ...ICON_HOVER, anchor: new google.maps.Point(12, 22) });
+    if (map) map.panTo(entry.marker.getPosition());
+  }
+
+  function resetMarker(propId) {
+    const entry = markers[String(propId)];
+    if (!entry) return;
+    entry.marker.setIcon({ ...ICON_DEFAULT, anchor: new google.maps.Point(12, 22) });
+  }
+
+  function highlightCard(propId, scroll) {
+    clearCardHighlight();
+    const card = document.querySelector(`.resort-card[data-id="${propId}"]`);
+    if (!card) return;
+    card.classList.add('is-highlighted');
+    if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function clearCardHighlight() {
+    document.querySelectorAll('.resort-card.is-highlighted')
+      .forEach(c => c.classList.remove('is-highlighted'));
+  }
+
+  return { loadScript, init, update, highlightMarker, resetMarker };
+})();
+
+/* ─────────────────────────────────────────────────────────────
+   5. NEARBY PROPERTIES  — Fetch and display nearby properties
+   ───────────────────────────────────────────────────────────── */
+const NearbyProperties = (() => {
   const FAVORITES_KEY = 'favoriteProperties';
+  let currentItems = [];
 
   function getFavorites() {
     try {
@@ -294,8 +478,11 @@ const Properties = (() => {
     setFavorites(favs);
   }
 
+  function getCurrent() {
+    return currentItems.slice();
+  }
+
   function getLimit() {
-    // Desktop: 6, Mobile: 4
     return window.innerWidth < 768 ? 4 : 6;
   }
 
@@ -309,11 +496,8 @@ const Properties = (() => {
     const partner = item.Partner;
 
     const imageUrl = `https://beta.imgservice.rentbyowner.com/640x300/${prop.FeatureImage}`;
-
-    // Top amenities (up to 3)
     const topAmenities = prop.TopAmenities.slice(0, 3).map(a => a.Name).join(' &bull; ');
 
-    // Platform badge
     let platformClass = '';
     let platformText = '';
     if (partner.PropertyType.toLowerCase().includes('booking')) {
@@ -327,12 +511,11 @@ const Properties = (() => {
       platformText = 'Expedia';
     }
 
-    // Check if favorited
     const isFav = isFavorited(item.ID);
     const favClass = isFav ? 'is-fav' : '';
 
     return `
-      <article class="resort-card">
+      <article class="resort-card" data-id="${item.ID}">
         <div class="resort-card__img-wrap">
           <img src="${imageUrl}" alt="${prop.PropertyName}" class="resort-card__img" loading="lazy" />
           <div class="resort-card__actions">
@@ -373,10 +556,11 @@ const Properties = (() => {
   }
 
   function renderProperties(properties) {
-    const container = document.getElementById('properties-container');
+    const container = document.getElementById('nearby-cards-container');
     if (!container) return;
 
-    // Group into rows of 3
+    currentItems = properties.slice();
+
     const rows = [];
     for (let i = 0; i < properties.length; i += 3) {
       const row = properties.slice(i, i + 3);
@@ -389,7 +573,6 @@ const Properties = (() => {
 
     container.innerHTML = rows.join('');
 
-    // Add event listeners for favorite buttons
     container.querySelectorAll('.resort-card__action-btn[data-id]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -398,6 +581,14 @@ const Properties = (() => {
         btn.classList.toggle('is-fav');
       });
     });
+
+    container.querySelectorAll('.resort-card').forEach(card => {
+      const propId = card.getAttribute('data-id');
+      card.addEventListener('mouseenter', () => NearbyMap.highlightMarker(propId));
+      card.addEventListener('mouseleave', () => NearbyMap.resetMarker(propId));
+    });
+
+    NearbyMap.update(properties);
   }
 
   async function fetchProperties(sort = 'most_popular') {
@@ -419,21 +610,22 @@ const Properties = (() => {
     const dropdown = document.getElementById('property-sort');
     if (!dropdown) return;
 
-    // Load initial properties
     fetchProperties();
 
-    // Handle dropdown change
     dropdown.addEventListener('change', (e) => {
       fetchProperties(e.target.value);
     });
   }
 
-  return { init };
+  return { init, getCurrent };
 })();
-
-
 
 GalleryModal.init();
 Datepicker.init();
-Properties.init();
+NearbyProperties.init();
+NearbyMap.loadScript();
+
+// Global callback referenced by the Maps script src
+window.__aibrMapInit = () => NearbyMap.init();
+window.NearbyMap = NearbyMap;
 
